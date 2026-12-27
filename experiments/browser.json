@@ -1,0 +1,104 @@
+[
+  {
+    "seconds": 16.06,
+    "label": "Flagged",
+    "question": "How do ocean waves work?",
+    "stage": "scored"
+  },
+  {
+    "seconds": 10.13,
+    "label": "Abstain",
+    "question": "What is solar power used for?",
+    "stage": "scored"
+  },
+  {
+    "seconds": 8.02,
+    "label": "Abstain",
+    "question": "what do the colors of the u.s. flag represent",
+    "stage": "scored"
+  },
+  {
+    "seconds": 3.08,
+    "label": "Abstain",
+    "question": "what is the difference between the leeward and windward islands?",
+    "stage": "retrieval gate"
+  },
+  {
+    "seconds": 0.7,
+    "label": "Abstain",
+    "question": "typical weather in indiana",
+    "stage": "retrieval gate"
+  },
+  {
+    "seconds": 0.7,
+    "label": "Abstain",
+    "question": "what are the characteristics of tropical rainforest floor",
+    "stage": "retrieval gate"
+  },
+  {
+    "seconds": 8.01,
+    "label": "Supported",
+    "question": "how do wireless bluetooth adapter work",
+    "stage": "scored"
+  },
+  {
+    "seconds": 15.33,
+    "label": "Abstain",
+    "question": "average weather sausalito",
+    "stage": "refusal"
+  },
+  {
+    "seconds": 7.47,
+    "label": "Supported",
+    "question": "Why are greenhouse gases important to life on Earth?",
+    "stage": "scored"
+  },
+  {
+    "seconds": 2.46,
+    "label": "Abstain",
+    "question": "How do patterned rollers work?",
+    "stage": "retrieval gate"
+  },
+  {
+    "seconds": 0.7,
+    "label": "Abstain",
+    "question": "What is the climate of Indiana?",
+    "stage": "retrieval gate"
+  },
+  {
+    "seconds": 12.95,
+    "label": "Abstain",
+    "question": "What causes ocean waves?",
+    "stage": "scored"
+  },
+  {
+    "seconds": 0.72,
+    "label": "Abstain",
+    "question": "Why is the sky blue?",
+    "stage": "retrieval gate"
+  },
+  {
+    "seconds": 7.25,
+    "label": "Supported",
+    "question": "What are the uses of solar power?",
+    "stage": "scored"
+  },
+  {
+    "seconds": 8.82,
+    "label": "Flagged",
+    "question": "How do ocean waves work and how does the wind affect their height?",
+    "stage": "scored"
+  },
+  {
+    "seconds": 8.51,
+    "label": "Supported",
+    "question": "What are the colors of the US flag and what does each symbolize?",
+    "stage": "scored"
+  },
+  {
+    "seconds": 6.94,
+    "label": "Flagged",
+    "question": "What are the benefits and disadvantages of solar energy?",
+    "stage": "scored"
+  }
+]
