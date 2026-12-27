@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounding review · RAGTruth</title>
+<style>
+body{font:16px/1.55 system-ui;color:#173240;background:#f3f5f5;margin:2rem auto;max-width:1200px;padding:0 2%}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}header{justify-content:space-between}
+h1{font-size:1.6rem}h2{font-size:.8rem;color:#35665f;letter-spacing:.09em;text-transform:uppercase}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1rem}section,details{background:white;padding:1.2rem;border:1px solid #d5dede;border-radius:12px;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;color:inherit;background:white;padding:.45rem;border:1px solid #a0b1b6;border-radius:6px;max-width:100%}
+button,summary{cursor:pointer}button:hover,button.primary{background:#115b55;color:white}
+#answer,#context{white-space:pre-wrap}#answer{background:#eff6f5;padding:1rem;font-size:1.12rem}
+textarea{box-sizing:border-box;width:100%}small{color:#436579}#warning{color:#952d14}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<header><h1>Grounding review</h1><nav><span id="progress"></span><button id="download" class="primary">Export JSON</button></nav></header>
+<details><summary>Review instructions and saving</summary>
+<p>Judge only what the passages support. Supported means all factual claims follow from the evidence. Mark unsupported if even one claim contradicts or adds information, including true facts absent from the passages. Select each minimal unsupported phrase in the answer, then press Add span. Use separate spans for separate errors.</p>
+<p>Use Refusal for an answer that only declines to answer. If it also makes factual claims, judge those claims. Record incomplete, irrelevant or conflicting answers in notes. Use Unsure for cases needing adjudication. Avoid judging style or completeness as hallucination.</p>
+<p>Work independently. Changes save in this browser when available. Export regularly and before closing. Use a separate browser profile for each reviewer. Export includes incomplete records. Spans use zero-based Unicode character positions with exclusive ends.</p></details>
+<p id="warning"></p>
+<nav><button id="prev">Previous</button><select id="jump" aria-label="Item"></select><button id="next">Next</button><button id="pending">Next unfinished</button><small id="source"></small></nav>
+<h1 id="question"></h1>
+<main><section><h2>Evidence</h2><div id="context"></div></section>
+<section><h2>Generated answer</h2><p id="answer"></p>
+<label>Verdict <select id="label"><option value="">Unreviewed</option><option>Supported</option><option>Unsupported</option><option>Refusal</option><option>Unsure</option></select></label>
+<button id="add">Add span</button><ol id="spans"></ol>
+<label>Notes and evidence references<textarea id="notes" rows="4"></textarea></label>
+<small id="status"></small></section></main>
+<script>
+const data=REVIEW_DATA, key='grounding-RUN_HASH', el=id=>document.getElementById(id);
+let i=0, saved={};
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{el('warning').textContent='Browser storage unavailable. Export before closing.'}
+const records=data.map(d=>saved[d.source_id]||{source_id:d.source_id,label:'',notes:'',spans:[]});
+const done=r=>!!r.label && (r.label==='Unsupported'?r.spans.length>0:r.spans.length===0);
+data.forEach((d,j)=>el('jump').add(new Option((j+1)+' / '+data.length,j)));
+function status(){
+ el('progress').textContent=records.filter(done).length+' / '+data.length+' reviewed';
+ const r=records[i];
+ el('status').textContent=done(r)?'Review recorded':r.label==='Unsupported'?'Select an unsupported phrase and add it.':r.spans.length?'Remove spans or choose Unsupported.':'Awaiting verdict';
+}
+function save(){
+ const r=records[i];saved[r.source_id]=r;
+ try{localStorage.setItem(key,JSON.stringify(saved))}catch{el('warning').textContent='Storage unavailable. Export before closing.'}
+ status()
+}
+function show(j){
+ i=(j+data.length)%data.length;const d=data[i],r=records[i];
+ el('jump').value=i;el('source').textContent='Source '+d.source_id;
+ el('question').textContent=d.question;el('context').textContent=d.context;el('answer').textContent=d.response;
+ el('label').value=r.label;el('notes').value=r.notes;el('spans').replaceChildren();
+ r.spans.forEach((s,k)=>{
+ const li=document.createElement('li'),b=document.createElement('button');
+ li.textContent=s.text+' ['+s.start+', '+s.end+') ';b.textContent='Remove';
+ b.onclick=()=>{r.spans.splice(k,1);save();show(i)};li.append(b);el('spans').append(li)
+ });status()
+}
+el('add').onclick=()=>{
+ const sel=getSelection(),node=el('answer').firstChild;
+ if(!sel.rangeCount||sel.isCollapsed||sel.anchorNode!==node||sel.focusNode!==node)return alert('Select text inside the generated answer.');
+ const range=sel.getRangeAt(0), start=Array.from(node.data.slice(0,range.startOffset)).length;
+ const text=range.toString(),end=start+Array.from(text).length,r=records[i];
+ if(!text.trim()||r.spans.some(s=>s.start<end&&s.end>start))return alert('Choose a nonempty, non-overlapping span.');
+ r.spans.push({start,end,text});r.label='Unsupported';save();show(i)
+};
+el('label').onchange=e=>{records[i].label=e.target.value;save()};
+el('notes').oninput=e=>{records[i].notes=e.target.value;save()};
+el('prev').onclick=()=>show(i-1);el('next').onclick=()=>show(i+1);
+el('jump').onchange=e=>show(Number(e.target.value));
+el('pending').onclick=()=>{for(let j=1;j<=records.length;j++)if(!done(records[(i+j)%records.length]))return show(i+j)};
+el('download').onclick=()=>{
+ const a=document.createElement('a');a.download='grounding-review.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({run:key,records},null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};show(0)
+</script></html>

@@ -1,0 +1,19 @@
+{
+  "slope": 0.30436275980315264,
+  "intercept": 1.100196971176144,
+  "feature": "logit(clip(raw_score, 1e-6, 1-1e-6))",
+  "folds": 5,
+  "n": 88,
+  "positives": 24,
+  "budget": 0.1,
+  "oof_policy": {
+    "threshold": null,
+    "coverage": 0.0,
+    "risk": null,
+    "accepted": 0,
+    "errors": 0
+  },
+  "lower": null,
+  "upper": null,
+  "abstain_all": true
+}
