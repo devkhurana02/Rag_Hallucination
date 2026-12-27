@@ -1,0 +1,64 @@
+# Evidence desk · live walkthrough
+
+[Overview](../README.md) · [Run locally](REPRODUCIBILITY.md) · [Decision rules](METHODOLOGY.md)
+
+Choose a calibration budget, type a question, then select **Ask and verify**. Expand each passage to check the draft. Switching policies reuses the same inference record. The browser shows flagged and deferred drafts for inspection, so a user can still read an unsafe answer.
+
+![Local submission, generation, verification and review](screenshots/walkthrough.gif)
+
+The 24.6-second loop uses successive Chrome captures from the wave query, with pauses on the initial and final views. All stills were captured at 1920 × 1260 from Streamlit at the default exploratory 15% budget. The following examples are model decisions without independent gold verdicts. Evidence descriptions paraphrase the first retrieved passage. The expandable records list all three passage IDs and cosine scores.
+
+## Supported · connecting devices
+
+**Question** — how do wireless bluetooth adapter work
+
+> Wireless Bluetooth adapters connect devices via Bluetooth, allowing wireless communication and file transfer.
+
+Passage 14413.2 describes pairing two adapters to share a file or connect an earpiece. The other hits were 15205.2 and 14413.1. No raw spans were marked. The maximum score was **0.00018087**. Estimated unsupported probability was **17.9%**. Confidence in support was 82.1%, above the 69% requirement.
+
+![Bluetooth response with retrieved pairing evidence](screenshots/08_supported_answer.png)
+
+## Flagged · claims about solar energy
+
+**Question** — What are the benefits and disadvantages of solar energy?
+
+> Benefits: Renewable, versatile, reduces fossil fuel use.\
+> Disadvantages: High initial cost, energy storage challenges, potential environmental impact.
+
+Passage 15263.1 discusses renewable energy, heat and electricity. The other hits were 15263.3 and 14359.3. The detector marked the text after “Disadvantages:” including its leading space, from character 73 through 150. The maximum score **0.9941** mapped to **93.5%** unsupported probability, above 69%. A flag calls for checking whether the passages establish those disadvantages.
+
+![Orange token span, offsets, estimated risk and evidence](screenshots/07_highlighted_spans.png)
+
+## Abstain · a close decision
+
+**Question** — What is solar power used for?
+
+> Solar power is used for converting energy from the sun into electricity or heat for various applications like heating water, space heating, and cooling.
+
+Passage 15263.1 describes conversion and thermal applications. The other hits were 15263.3 and 15263.2. No token was marked. The maximum score **0.0021156** became **31.6%** unsupported probability. The higher class probability was 68.4%, just below 69%. The system deferred to the reader.
+
+![Solar applications draft awaiting review](screenshots/10_abstain_decision.png)
+
+## Flagged without a highlighted span
+
+**Question** — How do ocean waves work?
+
+> Ocean waves are formed by wind transferring energy to water, creating a wave that extends from the surface down to the ocean floor.
+
+Passage 15232.3 discusses waves through the water column, with 15232.2 and 15232.1 also retrieved. The maximum score **0.48966** produced no positive token but mapped to **74.8%** unsupported probability. This explains the flag in the walkthrough. The score transformation cannot locate the suspected error.
+
+![Wave query with answer-level flag only](screenshots/09_flagged_answer.png)
+
+## Gallery
+
+| View | What to look for |
+|---|---|
+| [Homepage](screenshots/01_homepage.png) | Local models, budget selector and question form |
+| [Question entered](screenshots/03_query_input.png) | Solar power query before submission |
+| [Retrieved passages](screenshots/04_retrieved_evidence.png) | Island query with top similarity 0.403. The gate skipped generation |
+| [Generated answer](screenshots/05_generated_answer.png) | Greenhouse gas answer and evidence |
+| [Detection](screenshots/06_hallucination_detection.png) | Wave height query with a calibrated flag |
+| [Confidence](screenshots/11_confidence_scores.png) | Uncertain wave response with raw and calibrated scores |
+| [End to end](screenshots/13_end_to_end_demo.png) | Solar power query, decision and retrieved source |
+
+The application uses a prepared corpus. There is no upload screen (02) or in-app evaluation dashboard (12). See the [offline figures](RESULTS.md). Screenshots include brief [RAGTruth](https://github.com/ParticleMedia/RAGTruth) excerpts under the [upstream notice](RAGTruth-NOTICE.txt).
