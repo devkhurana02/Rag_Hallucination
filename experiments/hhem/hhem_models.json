@@ -1,0 +1,510 @@
+{
+  "score": {
+    "features": [
+      "score_logit"
+    ],
+    "fit": {
+      "intercept": 1.7464676890849262,
+      "coef": [
+        0.7984074759769566
+      ]
+    },
+    "rules": {
+      "global": {
+        "all": {
+          "10": null,
+          "15": {
+            "cut": 0.75,
+            "n": 400,
+            "decided": 154,
+            "released": 69,
+            "errors": 23,
+            "bad": 9
+          },
+          "20": {
+            "cut": 0.67,
+            "n": 400,
+            "decided": 234,
+            "released": 118,
+            "errors": 46,
+            "bad": 23
+          },
+          "25": {
+            "cut": 0.58,
+            "n": 400,
+            "decided": 327,
+            "released": 177,
+            "errors": 80,
+            "bad": 44
+          }
+        }
+      },
+      "subgroup": {
+        "qwen <=25": {
+          "10": null,
+          "15": null,
+          "20": {
+            "cut": 0.6,
+            "n": 90,
+            "decided": 70,
+            "released": 52,
+            "errors": 14,
+            "bad": 7
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 90,
+            "decided": 90,
+            "released": 64,
+            "errors": 22,
+            "bad": 11
+          }
+        },
+        "qwen >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": null
+        },
+        "mistral <=25": {
+          "10": {
+            "cut": 0.73,
+            "n": 65,
+            "decided": 34,
+            "released": 31,
+            "errors": 3,
+            "bad": 1
+          },
+          "15": {
+            "cut": 0.63,
+            "n": 65,
+            "decided": 50,
+            "released": 44,
+            "errors": 7,
+            "bad": 3
+          },
+          "20": {
+            "cut": 0.54,
+            "n": 65,
+            "decided": 62,
+            "released": 53,
+            "errors": 12,
+            "bad": 5
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 55,
+            "errors": 14,
+            "bad": 6
+          }
+        },
+        "mistral >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": {
+            "cut": 0.72,
+            "n": 135,
+            "decided": 49,
+            "released": 16,
+            "errors": 11,
+            "bad": 4
+          }
+        }
+      }
+    }
+  },
+  "length": {
+    "features": [
+      "score_logit",
+      "log_words"
+    ],
+    "fit": {
+      "intercept": -3.7604633226290125,
+      "coef": [
+        0.5842555415727696,
+        1.3804721604830463
+      ]
+    },
+    "rules": {
+      "global": {
+        "all": {
+          "10": {
+            "cut": 0.83,
+            "n": 400,
+            "decided": 176,
+            "released": 86,
+            "errors": 17,
+            "bad": 7
+          },
+          "15": {
+            "cut": 0.67,
+            "n": 400,
+            "decided": 302,
+            "released": 146,
+            "errors": 43,
+            "bad": 21
+          },
+          "20": {
+            "cut": 0.55,
+            "n": 400,
+            "decided": 371,
+            "released": 180,
+            "errors": 74,
+            "bad": 36
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 400,
+            "decided": 400,
+            "released": 188,
+            "errors": 91,
+            "bad": 41
+          }
+        }
+      },
+      "subgroup": {
+        "qwen <=25": {
+          "10": {
+            "cut": 0.85,
+            "n": 90,
+            "decided": 41,
+            "released": 41,
+            "errors": 4,
+            "bad": 4
+          },
+          "15": {
+            "cut": 0.77,
+            "n": 90,
+            "decided": 63,
+            "released": 62,
+            "errors": 9,
+            "bad": 9
+          },
+          "20": {
+            "cut": 0.64,
+            "n": 90,
+            "decided": 75,
+            "released": 73,
+            "errors": 14,
+            "bad": 14
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 90,
+            "decided": 90,
+            "released": 80,
+            "errors": 22,
+            "bad": 19
+          }
+        },
+        "qwen >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": null
+        },
+        "mistral <=25": {
+          "10": {
+            "cut": 0.7,
+            "n": 65,
+            "decided": 58,
+            "released": 57,
+            "errors": 5,
+            "bad": 5
+          },
+          "15": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 63,
+            "errors": 8,
+            "bad": 7
+          },
+          "20": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 63,
+            "errors": 8,
+            "bad": 7
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 63,
+            "errors": 8,
+            "bad": 7
+          }
+        },
+        "mistral >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": {
+            "cut": 0.65,
+            "n": 135,
+            "decided": 88,
+            "released": 16,
+            "errors": 22,
+            "bad": 3
+          }
+        }
+      }
+    }
+  },
+  "generator": {
+    "features": [
+      "score_logit",
+      "mistral"
+    ],
+    "fit": {
+      "intercept": 1.992347147206278,
+      "coef": [
+        0.7858766953762055,
+        -0.5346049894637085
+      ]
+    },
+    "rules": {
+      "global": {
+        "all": {
+          "10": null,
+          "15": {
+            "cut": 0.78,
+            "n": 400,
+            "decided": 131,
+            "released": 49,
+            "errors": 19,
+            "bad": 6
+          },
+          "20": {
+            "cut": 0.69,
+            "n": 400,
+            "decided": 228,
+            "released": 116,
+            "errors": 44,
+            "bad": 23
+          },
+          "25": {
+            "cut": 0.63,
+            "n": 400,
+            "decided": 286,
+            "released": 154,
+            "errors": 62,
+            "bad": 37
+          }
+        }
+      },
+      "subgroup": {
+        "qwen <=25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": {
+            "cut": 0.55,
+            "n": 90,
+            "decided": 77,
+            "released": 49,
+            "errors": 19,
+            "bad": 6
+          }
+        },
+        "qwen >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": null
+        },
+        "mistral <=25": {
+          "10": {
+            "cut": 0.7,
+            "n": 65,
+            "decided": 43,
+            "released": 41,
+            "errors": 4,
+            "bad": 3
+          },
+          "15": {
+            "cut": 0.6,
+            "n": 65,
+            "decided": 57,
+            "released": 52,
+            "errors": 8,
+            "bad": 5
+          },
+          "20": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 56,
+            "errors": 13,
+            "bad": 6
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 56,
+            "errors": 13,
+            "bad": 6
+          }
+        },
+        "mistral >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": null
+        }
+      }
+    }
+  },
+  "combined": {
+    "features": [
+      "score_logit",
+      "log_words",
+      "mistral",
+      "log_words_x_mistral",
+      "score_logit_x_mistral"
+    ],
+    "fit": {
+      "intercept": -4.12575401005366,
+      "coef": [
+        0.5888563145738366,
+        1.6396768456074708,
+        -0.16443945297843968,
+        -0.2775854774613257,
+        -0.07499245417030136
+      ]
+    },
+    "rules": {
+      "global": {
+        "all": {
+          "10": {
+            "cut": 0.81,
+            "n": 400,
+            "decided": 204,
+            "released": 99,
+            "errors": 17,
+            "bad": 9
+          },
+          "15": {
+            "cut": 0.74,
+            "n": 400,
+            "decided": 257,
+            "released": 126,
+            "errors": 32,
+            "bad": 18
+          },
+          "20": {
+            "cut": 0.56,
+            "n": 400,
+            "decided": 365,
+            "released": 186,
+            "errors": 69,
+            "bad": 37
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 400,
+            "decided": 400,
+            "released": 201,
+            "errors": 82,
+            "bad": 43
+          }
+        }
+      },
+      "subgroup": {
+        "qwen <=25": {
+          "10": {
+            "cut": 0.84,
+            "n": 90,
+            "decided": 31,
+            "released": 30,
+            "errors": 3,
+            "bad": 3
+          },
+          "15": {
+            "cut": 0.73,
+            "n": 90,
+            "decided": 55,
+            "released": 54,
+            "errors": 8,
+            "bad": 8
+          },
+          "20": {
+            "cut": 0.58,
+            "n": 90,
+            "decided": 80,
+            "released": 70,
+            "errors": 16,
+            "bad": 13
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 90,
+            "decided": 90,
+            "released": 75,
+            "errors": 19,
+            "bad": 15
+          }
+        },
+        "qwen >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": null
+        },
+        "mistral <=25": {
+          "10": {
+            "cut": 0.79,
+            "n": 65,
+            "decided": 57,
+            "released": 57,
+            "errors": 5,
+            "bad": 5
+          },
+          "15": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 64,
+            "errors": 7,
+            "bad": 7
+          },
+          "20": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 64,
+            "errors": 7,
+            "bad": 7
+          },
+          "25": {
+            "cut": 0.5,
+            "n": 65,
+            "decided": 65,
+            "released": 64,
+            "errors": 7,
+            "bad": 7
+          }
+        },
+        "mistral >25": {
+          "10": null,
+          "15": null,
+          "20": null,
+          "25": {
+            "cut": 0.7,
+            "n": 135,
+            "decided": 65,
+            "released": 24,
+            "errors": 13,
+            "bad": 6
+          }
+        }
+      }
+    }
+  }
+}

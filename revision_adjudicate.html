@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>Answer revision · Adjudication</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#152e40;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1260px,96%);margin:24px auto 80px}h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,3vw,30px);letter-spacing:-.7px}
+h2{font-size:21px;line-height:1.35}h3{font-size:12px;color:#13665e;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+header,nav,.line,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{margin-bottom:14px}#progress{min-width:190px}
+progress{height:9px;width:100%;display:block;accent-color:#087468}
+nav{padding:14px 0;border-block:1px solid #d5dfe3}button,select,textarea{font:inherit;color:inherit;border:1px solid #bdcdd3;background:white;border-radius:8px;padding:8px 13px}
+button,select,summary,label{cursor:pointer}button:hover:enabled,select:hover{border-color:#00766a}
+button:disabled{cursor:default;opacity:.5}.primary{background:#08685e;color:white;border-color:#08685e;font-weight:600}
+textarea{width:100%;min-height:68px;font-size:15px;resize:vertical}#status,small{font-size:13px;color:#425f71}
+#status{display:block;margin:10px 0;min-height:20px}#status.warn{color:#943d11;font-weight:600}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:18px}
+section{background:white;border:1px solid #dbe4e6;padding:clamp(14px,2vw,26px);border-radius:14px}
+p,h2{white-space:pre-wrap;overflow-wrap:anywhere}hr{border:0;border-bottom:1px solid #dae4e7;margin:19px 0}
+#answer{padding:14px 16px;border-left:4px solid #087468;background:#eff8f5}
+#case{color:#6c4503;background:#fff1d2;border-radius:6px;padding:4px 10px;font-weight:600;font-size:13px}
+fieldset{padding:0;border:0;margin:14px 0 20px}legend{padding:0;font-weight:680;font-size:18px}
+.help{font-size:14px;color:#385569;margin:6px 0 12px}.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices label{border:1px solid #b9cbcf;padding:9px 13px 9px 9px;border-radius:9px;display:flex;gap:6px;align-items:center;font-size:15px}
+.choices label:has(:checked){border-color:#0d7366;background:#e1f5ee;color:#075548;font-weight:600}input{accent-color:#08685e}
+summary{font-weight:600;color:#195266}details{border-block:1px solid #dce4e6;padding:12px 0;margin:15px 0}
+.opinion{margin-top:12px;background:#f4f7f8;padding:12px 14px;border-radius:8px} .opinion p{margin-top:6px;font-size:15px}
+#agreed{font-size:14px;color:#445b68}#agreed span{display:block;margin:3px 0}
+nav .controls{margin-left:auto}#jump{max-width:100%}#noteLabel{font-size:14px;font-weight:600;display:block;margin:15px 0 5px}
+:focus-visible{outline:3px solid #2b8592;outline-offset:3px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}nav .controls{margin-left:0}main{width:94%}select,button{font-size:14px}#progress{flex-grow:1}}
+</style>
+<main>
+<header><div><h3>Answer revision study</h3><h1>Resolve reviewer disagreements</h1></div>
+<div id="progress"><strong id="count" aria-live="polite"></strong><progress id="bar"></progress></div></header>
+<nav aria-label="Cases and files">
+<button id="prev">Previous</button><select id="jump" aria-label="Choose a case"></select><button id="next">Next</button>
+<div class="controls"><button id="draft">Save draft</button><button id="load">Load draft</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<button id="export" class="primary" disabled>Export final JSON</button></div>
+</nav>
+<div id="status" role="status"></div>
+<div class="grid">
+<section><h3>Question</h3><h2 id="question"></h2><hr><h3>Answer under review</h3><p id="answer"></p>
+<hr><h3>Evidence</h3><p id="context"></p></section>
+<section>
+<div class="line"><h3>Final judgment</h3><span id="case"></span></div>
+<small>Use only the supplied evidence. Judge this answer independently, even if another case has the same question. You may select any valid rating.</small>
+<div id="choices"></div>
+<details id="opinions"><summary>Compare both ratings and notes</summary><div id="opinionsBody"></div></details>
+<h3>Agreed ratings · locked</h3><div id="agreed"></div>
+<label id="noteLabel" for="notes">Reason for your decision (optional)</label>
+<textarea id="notes" placeholder="Record the evidence or distinction that settled this case."></textarea>
+<div class="line"><small id="itemStatus"></small><button id="pending" class="primary">Next unfinished</button></div>
+</section></div>
+</main>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), src=JSON.parse($("dataset").textContent), keys=Object.keys(src.names);
+const cache="revision-resolve-v1-"+src.run;
+const hints={
+ grounding:"Choose Supported if every factual claim follows from the evidence. Choose Unsupported if any claim goes beyond it, including a comparison, cause or stronger degree of certainty.",
+ answer:"Complete addresses every part of the question. Partial leaves part unanswered. None gives no substantive answer. A concise response can be complete.",
+ coherence:"Choose Coherent if the answer is understandable and internally consistent. Choose Broken for contradictory statements, unexplained references or a broken train of thought. Assess factual support separately.",
+ detail:"Useful explanation adds relevant context that helps explain the answer. Bare answer gives the answer with little explanation. Distracting adds detail that gets in the way. Assess factual support separately."
+};
+const clean=()=>src.items.map(t=>({id:t.id,resolution:Object.fromEntries(keys.map(k=>[k,t.pending.includes(k)?"":t.review_a[k]])),notes:""}));
+let rows=clean(),i=0;
+function ok(r,j,partial=false){
+ const t=src.items[j];
+ return !!r && r.id===t.id && typeof r.notes==="string" && r.resolution && Object.keys(r.resolution).length===keys.length &&
+ keys.every(k=>t.pending.includes(k)?(src.choices[k].includes(r.resolution[k])||(partial&&r.resolution[k]==="")):r.resolution[k]===t.review_a[k])
+}
+function complete(r,j){return !!ok(r,j)}
+function restore(x){
+ if(!x || x.run!==src.run || !Array.isArray(x.records) || x.records.length!==rows.length || !x.records.every((r,j)=>ok(r,j,true)))throw Error("Wrong packet or changed ratings");
+ rows=x.records;i=Math.max(0,rows.findIndex((r,j)=>!complete(r,j)))
+}
+function message(text,warn=false){$("status").textContent=text;$("status").className=warn?"warn":""}
+function payload(){return JSON.stringify({run:src.run,records:rows},null,2)}
+function persist(){
+ try{localStorage.setItem(cache,payload());message("Saved in this browser. Use Save draft to keep a portable copy.")}
+ catch{message("Browser saving is unavailable. Use Save draft before leaving.",true)}
+}
+function update(){
+ const n=rows.filter(complete).length;
+ $("bar").max=rows.length;$("bar").value=n;$("count").textContent=n+" of "+rows.length+" resolved";
+ $("itemStatus").textContent=complete(rows[i],i)?"Decision recorded":"Decision pending";
+ $("export").disabled=n!==rows.length;$("pending").disabled=n===rows.length;
+ rows.forEach((r,j)=>{$("jump").options[j].textContent=(j+1)+" · "+src.items[j].pending.map(k=>src.names[k]).join(", ")+(complete(r,j)?" ✓":"")})
+}
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function show(j){
+ i=j;const t=src.items[i],r=rows[i];$("jump").value=i;
+ $("prev").disabled=i===0;$("next").disabled=i===rows.length-1;
+ $("case").textContent="Case "+(i+1)+" of "+rows.length;
+ $("question").textContent=t.question;$("answer").textContent=t.response;$("context").textContent=t.context;
+ $("notes").value=r.notes;$("opinions").open=false;
+ for (const id of ["choices","opinionsBody","agreed"])$(id).replaceChildren();
+ for(const k of keys){
+  if(!t.pending.includes(k)){$("agreed").append(el("span",src.names[k]+" · "+r.resolution[k]));continue}
+  let field=el("fieldset",""),guide=el("p",hints[k]),box=el("div","");guide.className="help";box.className="choices";
+  field.append(el("legend",src.names[k]),guide,box);
+  for(const value of src.choices[k]){
+   const input=document.createElement("input"),label=el("label","");
+   input.type="radio";input.name=k;input.value=value;input.checked=r.resolution[k]===value;
+   input.onchange=()=>{r.resolution[k]=value;update();persist()};
+   label.append(input,el("span",value));box.append(label)
+  }
+  $("choices").append(field)
+ }
+ for(const side of ["a","b"]){
+  let panel=el("div","");panel.className="opinion";
+  panel.append(el("strong","Reviewer "+side.toUpperCase()+" · "+t.pending.map(k=>t["review_"+side][k]).join(" / ")),el("p",t["notes_"+side]||"No note supplied."));
+  $("opinionsBody").append(panel)
+ }
+ update()
+}
+function download(draft){
+ if(!draft&&!rows.every(complete))return;
+ const a=document.createElement("a");a.download=draft?"revision-adjudication-draft.json":"revision-resolved.json";
+ a.href=URL.createObjectURL(new Blob([payload()],{type:"application/json"}));a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ message(draft?"Draft downloaded. Load it to resume.":"Final export requested. Use revision-resolved.json for the next step.")
+}
+src.items.forEach((t,j)=>$("jump").add(new Option(j+1,j)));
+$("jump").onchange=e=>show(Number(e.target.value));$("prev").onclick=()=>show(i-1);$("next").onclick=()=>show(i+1);
+$("pending").onclick=()=>{for(let n=1;n<=rows.length;n++){const j=(i+n)%rows.length;if(!complete(rows[j],j))return show(j)}};
+$("notes").oninput=e=>{rows[i].notes=e.target.value;persist()};
+$("draft").onclick=()=>download(true);$("export").onclick=()=>download(false);
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+ try{
+  const incoming=JSON.parse(await e.target.files[0].text());
+  if(rows.some((r,j)=>complete(r,j)||r.notes)&&!confirm("Replace current progress with the selected draft?"))return;
+  restore(incoming);show(i);persist()
+ }catch{message("Could not open this draft. Check the run and ratings. Current work is unchanged.",true)}
+ finally{e.target.value=""}
+};
+try{let old=localStorage.getItem(cache);if(old)restore(JSON.parse(old));message(old?"Restored your saved progress.":"Choose a rating for each disputed field. Export becomes available after the last decision.")}
+catch{message("Use Save draft to keep a copy of your decisions.",true)}
+show(i);
+</script>
+</html>

@@ -1,0 +1,7 @@
+# Claim splitter correction before independent review
+
+The first run used a worked example containing two river-ice claims. The example subject appeared in 72 of 84 raw decompositions and in none of the study passages or drafts. The example contaminated the diagnostic inputs. The initial system kept three extensions, fell back on 78 openings and withheld three edits. Its results remain in the original claims and results folders solely for audit.
+
+The replacement run uses a direct instruction with no demonstration. The prompt was checked on four artificial sentences before being used on the study data. In the synthetic check the splitter sometimes repeated the background opening as a separate claim. Remove only statements whose case-folded word sequences equal that opening, which has its own independent check. Preserve raw output and removed statements. If nothing valid remains, apply the existing fallback rule. Do not change the passages, generator responses, evaluator models, verification thresholds, other decomposition safeguards or the policy comparison. Do not discard any study questions.
+
+Use the corrected run as the working experiment for independent review. No human ratings exist for the new set at this point. The prompt correction followed inspection of model output, so report the revised method as exploratory. A fully prospective confirmation of this exact implementation would require a separate untouched sample. No human reviewer sees the generated diagnostic statements, corrective decisions or method names.

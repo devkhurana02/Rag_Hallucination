@@ -13,6 +13,11 @@
 | Development | Different SQuAD dev questions from 35 articles | 100 × 4 = 400 | Fit and compare four calibrators |
 | Confirmation | SQuAD train, 100 new articles | 400 generated, 399 substantive | Evaluate frozen fits and policies |
 | Error localization | Same confirmation responses | 399, including 200 detailed | Explore marked spans and approximate clauses |
+| [Second detector](../experiments/hhem/README.md) | Reuse the benchmark, shift, pilot, development and confirmation answers | 2,078 scored before exclusions | Retrospective paired detector comparison |
+| [Selective revision](../experiments/revision/human_final/README.md) | Selected confirmation cases | 19 drafts, 42 distinct response texts | Compare original and extractive variants |
+| [Quality-aware revision](../experiments/quality/human_final/README.md) | 100 new questions, both generators | 200 drafts, 436 distinct response texts | Three methods at 147 returns each |
+| [Extra-sentence verification](../experiments/claim_verify/human_final/README.md) | 100 new questions, both generators | 200 drafts, 427 distinct response texts | Four methods at 142 returns each |
+| [Opening verification](../experiments/opening/human_final/README.md) | 100 new questions, both generators | 200 drafts, 453 distinct response texts | Five methods at 37 returns each |
 | Live demo | Retrieved RAGTruth train passages | 17 browser queries | Functional illustration and elapsed time only |
 
 The original generator IDs are GPT-3.5 Turbo 0613, GPT-4 0613, Llama-2 Chat 7B, 13B and 70B, and Mistral-7B-Instruct. They are stored answers. No API calls recreate them. The [LettuceDetect paper](https://arxiv.org/abs/2502.17125) and [model card](https://huggingface.co/KRLabsOrg/lettucedect-base-modernbert-en-v1) associate training with RAGTruth. Qwen3 is absent from those six dataset generators. The exact detector training manifest is unavailable, so this is a generator configuration shift without a guarantee of unseen training data.
@@ -58,6 +63,12 @@ RAGTruth uses any annotated unsupported span, including `implicit_true`, as a po
 All listed disputes were resolved before the final analyses. A pure refusal is tracked separately, while mixed answers can still carry unsupported claims. One Mistral short refusal left 186 unsupported and 213 supported confirmation answers.
 
 The **models and thresholds** were frozen before confirmation generation. **Detector predictions** for confirmation were produced after receipt and agreement analysis of the exports. [Inference](../confirm_predict.py) reads generation inputs independently of labels and checks its own frozen artifacts. This timing is weaker than depositing predictions before any review. There was no refitting on confirmation labels.
+
+## Human evaluation of revisions
+
+Later studies rated exact question, passage and answer combinations for grounding, completeness, coherence and detail. Each reviewer saw each distinct combination once under a different alias. The [final protocol](../experiments/opening/protocol.md) included withheld openings so that false rejection could be measured. Among 453 answers, the reviewers agreed on all four dimensions for 325. All 135 disputed fields across the remaining 128 answers were adjudicated before scoring.
+
+The final cohort contains 51 how-or-why and 49 what questions. This broader selection preserved article freshness after the older wording filter yielded only 31 eligible articles. Compare methods within each cohort. The [earlier splitter correction](../experiments/claim_verify/correction.md) documents a failed prompt and the separate corrected run. The opening study used the corrected prompt from the start.
 
 ## Exploratory branches
 

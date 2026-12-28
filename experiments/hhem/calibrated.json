@@ -1,0 +1,1108 @@
+{
+  "summary": {
+    "lettuce": {
+      "score": {
+        "n": 399,
+        "positives": 186,
+        "tp": 143,
+        "fp": 28,
+        "fn": 43,
+        "tn": 185,
+        "precision": 0.8362573099415205,
+        "recall": 0.7688172043010753,
+        "f1": 0.8011204481792717,
+        "auroc": 0.8999949517895905,
+        "ece": 0.0338496841759588,
+        "brier": 0.12753280744939854,
+        "accuracy": 0.8220551378446115,
+        "ap": 0.889585869537387
+      },
+      "length": {
+        "n": 399,
+        "positives": 186,
+        "tp": 154,
+        "fp": 28,
+        "fn": 32,
+        "tn": 185,
+        "precision": 0.8461538461538461,
+        "recall": 0.8279569892473119,
+        "f1": 0.8369565217391305,
+        "auroc": 0.9104952294411631,
+        "ece": 0.044630481826382004,
+        "brier": 0.11562936948765823,
+        "accuracy": 0.849624060150376,
+        "ap": 0.9087072552376431
+      },
+      "generator": {
+        "n": 399,
+        "positives": 186,
+        "tp": 145,
+        "fp": 32,
+        "fn": 41,
+        "tn": 181,
+        "precision": 0.8192090395480226,
+        "recall": 0.7795698924731183,
+        "f1": 0.7988980716253443,
+        "auroc": 0.9014084507042254,
+        "ece": 0.052566685928699515,
+        "brier": 0.12663260094993262,
+        "accuracy": 0.8170426065162907,
+        "ap": 0.8890893032451466
+      },
+      "combined": {
+        "n": 399,
+        "positives": 186,
+        "tp": 151,
+        "fp": 28,
+        "fn": 35,
+        "tn": 185,
+        "precision": 0.8435754189944135,
+        "recall": 0.8118279569892473,
+        "f1": 0.8273972602739726,
+        "auroc": 0.915013377757585,
+        "ece": 0.051233298713010765,
+        "brier": 0.11246626163189483,
+        "accuracy": 0.8421052631578947,
+        "ap": 0.9075397954099942
+      }
+    },
+    "hhem": {
+      "score": {
+        "n": 399,
+        "positives": 186,
+        "tp": 131,
+        "fp": 36,
+        "fn": 55,
+        "tn": 177,
+        "precision": 0.7844311377245509,
+        "recall": 0.7043010752688172,
+        "f1": 0.7422096317280453,
+        "auroc": 0.8284870513402999,
+        "ece": 0.08569481787538133,
+        "brier": 0.17225070519345387,
+        "accuracy": 0.7719298245614035,
+        "ap": 0.7864385962504442
+      },
+      "length": {
+        "n": 399,
+        "positives": 186,
+        "tp": 152,
+        "fp": 42,
+        "fn": 34,
+        "tn": 171,
+        "precision": 0.7835051546391752,
+        "recall": 0.8172043010752689,
+        "f1": 0.8,
+        "auroc": 0.8889898530970771,
+        "ece": 0.0434659180565248,
+        "brier": 0.1355953429607075,
+        "accuracy": 0.8095238095238095,
+        "ap": 0.8794741869170023
+      },
+      "generator": {
+        "n": 399,
+        "positives": 186,
+        "tp": 133,
+        "fp": 39,
+        "fn": 53,
+        "tn": 174,
+        "precision": 0.7732558139534884,
+        "recall": 0.7150537634408602,
+        "f1": 0.7430167597765364,
+        "auroc": 0.8315917007420869,
+        "ece": 0.0715256106837393,
+        "brier": 0.16890542401399128,
+        "accuracy": 0.7694235588972431,
+        "ap": 0.7943546100742586
+      },
+      "combined": {
+        "n": 399,
+        "positives": 186,
+        "tp": 148,
+        "fp": 37,
+        "fn": 38,
+        "tn": 176,
+        "precision": 0.8,
+        "recall": 0.7956989247311828,
+        "f1": 0.7978436657681941,
+        "auroc": 0.8999192286334494,
+        "ece": 0.053791702364449676,
+        "brier": 0.12830428745885752,
+        "accuracy": 0.8120300751879699,
+        "ap": 0.8857578898580071
+      }
+    }
+  },
+  "contrasts": {
+    "lettuce_combined_minus_score": {
+      "delta": -0.015066545817503682,
+      "ci95": [
+        -0.02622056957178084,
+        -0.004198828208508099
+      ],
+      "valid": 5000
+    },
+    "lettuce_combined_minus_length": {
+      "delta": -0.003163107855763376,
+      "ci95": [
+        -0.007828518592920075,
+        0.001410742479434027
+      ],
+      "valid": 5000
+    },
+    "lettuce_combined_minus_generator": {
+      "delta": -0.01416633931803776,
+      "ci95": [
+        -0.025485968267245092,
+        -0.0034278896830109117
+      ],
+      "valid": 5000
+    },
+    "hhem_combined_minus_score": {
+      "delta": -0.043946417734596364,
+      "ci95": [
+        -0.0612282421610205,
+        -0.027212714206288263
+      ],
+      "valid": 5000
+    },
+    "hhem_combined_minus_length": {
+      "delta": -0.007291055501849975,
+      "ci95": [
+        -0.01355835442605481,
+        -0.0012254434518679926
+      ],
+      "valid": 5000
+    },
+    "hhem_combined_minus_generator": {
+      "delta": -0.04060113655513375,
+      "ci95": [
+        -0.058258733821657624,
+        -0.023601110152231066
+      ],
+      "valid": 5000
+    },
+    "hhem_minus_lettuce_score": {
+      "auroc": {
+        "delta": -0.07150790044929067,
+        "ci95": [
+          -0.11232398793060099,
+          -0.03283633222927408
+        ],
+        "valid": 5000
+      },
+      "f1": {
+        "delta": -0.05891081645122642,
+        "ci95": [
+          -0.11286263226208429,
+          -0.00824395648012162
+        ],
+        "valid": 5000
+      },
+      "brier": {
+        "delta": 0.044717897744055324,
+        "ci95": [
+          0.02527604301565258,
+          0.06442309299894113
+        ],
+        "valid": 5000
+      },
+      "recall": {
+        "delta": -0.06451612903225801,
+        "ci95": [
+          -0.13736772486772494,
+          0.004832096147048431
+        ],
+        "valid": 5000
+      },
+      "accuracy": {
+        "delta": -0.05012531328320802,
+        "ci95": [
+          -0.09296482412060303,
+          -0.007500000000000062
+        ],
+        "valid": 5000
+      }
+    },
+    "hhem_minus_lettuce_length": {
+      "auroc": {
+        "delta": -0.021505376344086002,
+        "ci95": [
+          -0.041627567454021165,
+          -0.0030390556317290264
+        ],
+        "valid": 5000
+      },
+      "f1": {
+        "delta": -0.036956521739130443,
+        "ci95": [
+          -0.07207833552374296,
+          -0.0033737794879150876
+        ],
+        "valid": 5000
+      },
+      "brier": {
+        "delta": 0.019965973473049264,
+        "ci95": [
+          0.008065657299893267,
+          0.03233490784925293
+        ],
+        "valid": 5000
+      },
+      "recall": {
+        "delta": -0.010752688172043001,
+        "ci95": [
+          -0.05208333333333326,
+          0.031750253292806424
+        ],
+        "valid": 5000
+      },
+      "accuracy": {
+        "delta": -0.040100250626566414,
+        "ci95": [
+          -0.07518796992481203,
+          -0.007500000000000062
+        ],
+        "valid": 5000
+      }
+    },
+    "hhem_minus_lettuce_generator": {
+      "auroc": {
+        "delta": -0.06981674996213849,
+        "ci95": [
+          -0.10876079668222684,
+          -0.033220491290782334
+        ],
+        "valid": 5000
+      },
+      "f1": {
+        "delta": -0.05588131184880796,
+        "ci95": [
+          -0.10210240570897447,
+          -0.014038540093895433
+        ],
+        "valid": 5000
+      },
+      "brier": {
+        "delta": 0.04227282306405866,
+        "ci95": [
+          0.02338540644489743,
+          0.06110226136404264
+        ],
+        "valid": 5000
+      },
+      "recall": {
+        "delta": -0.06451612903225801,
+        "ci95": [
+          -0.13017828525641026,
+          -0.005647363465160058
+        ],
+        "valid": 5000
+      },
+      "accuracy": {
+        "delta": -0.04761904761904756,
+        "ci95": [
+          -0.08521303258145363,
+          -0.010025062656641603
+        ],
+        "valid": 5000
+      }
+    },
+    "hhem_minus_lettuce_combined": {
+      "auroc": {
+        "delta": -0.015094149124135536,
+        "ci95": [
+          -0.031897872909983395,
+          0.0005292242940038414
+        ],
+        "valid": 5000
+      },
+      "f1": {
+        "delta": -0.029553594505778547,
+        "ci95": [
+          -0.062089393523710755,
+          0.0009229651902276117
+        ],
+        "valid": 5000
+      },
+      "brier": {
+        "delta": 0.0158380258269627,
+        "ci95": [
+          0.005875075006046679,
+          0.026320319897406838
+        ],
+        "valid": 5000
+      },
+      "recall": {
+        "delta": -0.016129032258064502,
+        "ci95": [
+          -0.05464684772857032,
+          0.021981057616416718
+        ],
+        "valid": 5000
+      },
+      "accuracy": {
+        "delta": -0.03007518796992481,
+        "ci95": [
+          -0.06265664160400997,
+          0.0
+        ],
+        "valid": 5000
+      }
+    }
+  },
+  "passing": {
+    "lettuce": {
+      "score/global/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "score/global/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "score/global/20": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "score/global/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "score/subgroup/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "score/subgroup/15": {
+        "overall": false,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "score/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "score/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "length/global/10": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "length/global/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "length/global/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "length/global/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "length/subgroup/10": {
+        "overall": false,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "length/subgroup/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "length/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "length/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "generator/global/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "generator/global/15": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "generator/global/20": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "generator/global/25": {
+        "overall": true,
+        "passed": [
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "generator/subgroup/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "generator/subgroup/15": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "generator/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "generator/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "combined/global/10": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "combined/global/15": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "combined/global/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "combined/global/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "combined/subgroup/10": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "combined/subgroup/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "combined/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "combined/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      }
+    },
+    "hhem": {
+      "score/global/10": {
+        "overall": false,
+        "passed": []
+      },
+      "score/global/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "score/global/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "score/global/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "score/subgroup/10": {
+        "overall": false,
+        "passed": []
+      },
+      "score/subgroup/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "score/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "score/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "length/global/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "length/global/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "length/global/20": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "length/global/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "length/subgroup/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "length/subgroup/15": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "length/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "length/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "generator/global/10": {
+        "overall": false,
+        "passed": []
+      },
+      "generator/global/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "generator/global/20": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "generator/global/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "generator/subgroup/10": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "generator/subgroup/15": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "generator/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "generator/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "combined/global/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "combined/global/15": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25",
+          "mistral >25"
+        ]
+      },
+      "combined/global/20": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "combined/global/25": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "combined/subgroup/10": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "combined/subgroup/15": {
+        "overall": true,
+        "passed": [
+          "qwen <=25",
+          "mistral <=25"
+        ]
+      },
+      "combined/subgroup/20": {
+        "overall": true,
+        "passed": [
+          "mistral <=25"
+        ]
+      },
+      "combined/subgroup/25": {
+        "overall": true,
+        "passed": [
+          "mistral <=25",
+          "mistral >25"
+        ]
+      }
+    }
+  },
+  "matched_coverage": {
+    "lettuce": {
+      "score": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 8,
+          "risk": 0.04,
+          "released": 103,
+          "unsupported_releases": 3,
+          "release_error": 0.02912621359223301
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 33,
+          "risk": 0.11036789297658862,
+          "released": 170,
+          "unsupported_releases": 22,
+          "release_error": 0.12941176470588237
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 57,
+          "risk": 0.15877437325905291,
+          "released": 206,
+          "unsupported_releases": 35,
+          "release_error": 0.16990291262135923
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 71,
+          "risk": 0.17794486215538846,
+          "released": 228,
+          "unsupported_releases": 43,
+          "release_error": 0.18859649122807018
+        }
+      },
+      "length": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 12,
+          "risk": 0.06,
+          "released": 99,
+          "unsupported_releases": 8,
+          "release_error": 0.08080808080808081
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 28,
+          "risk": 0.09364548494983277,
+          "released": 165,
+          "unsupported_releases": 18,
+          "release_error": 0.10909090909090909
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 42,
+          "risk": 0.116991643454039,
+          "released": 193,
+          "unsupported_releases": 21,
+          "release_error": 0.10880829015544041
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 60,
+          "risk": 0.15037593984962405,
+          "released": 217,
+          "unsupported_releases": 32,
+          "release_error": 0.14746543778801843
+        }
+      },
+      "generator": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 9,
+          "risk": 0.045,
+          "released": 103,
+          "unsupported_releases": 4,
+          "release_error": 0.038834951456310676
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 35,
+          "risk": 0.11705685618729098,
+          "released": 171,
+          "unsupported_releases": 24,
+          "release_error": 0.14035087719298245
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 52,
+          "risk": 0.14484679665738162,
+          "released": 207,
+          "unsupported_releases": 35,
+          "release_error": 0.16908212560386474
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 73,
+          "risk": 0.18295739348370926,
+          "released": 222,
+          "unsupported_releases": 41,
+          "release_error": 0.18468468468468469
+        }
+      },
+      "combined": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 12,
+          "risk": 0.06,
+          "released": 95,
+          "unsupported_releases": 6,
+          "release_error": 0.06315789473684211
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 23,
+          "risk": 0.07692307692307693,
+          "released": 163,
+          "unsupported_releases": 15,
+          "release_error": 0.09202453987730061
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 42,
+          "risk": 0.116991643454039,
+          "released": 200,
+          "unsupported_releases": 24,
+          "release_error": 0.12
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 63,
+          "risk": 0.15789473684210525,
+          "released": 220,
+          "unsupported_releases": 35,
+          "release_error": 0.1590909090909091
+        }
+      }
+    },
+    "hhem": {
+      "score": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 32,
+          "risk": 0.16,
+          "released": 105,
+          "unsupported_releases": 14,
+          "release_error": 0.13333333333333333
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 55,
+          "risk": 0.18394648829431437,
+          "released": 175,
+          "unsupported_releases": 31,
+          "release_error": 0.17714285714285713
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 74,
+          "risk": 0.20612813370473537,
+          "released": 211,
+          "unsupported_releases": 45,
+          "release_error": 0.2132701421800948
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 91,
+          "risk": 0.22807017543859648,
+          "released": 232,
+          "unsupported_releases": 55,
+          "release_error": 0.23706896551724138
+        }
+      },
+      "length": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 14,
+          "risk": 0.07,
+          "released": 102,
+          "unsupported_releases": 7,
+          "release_error": 0.06862745098039216
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 37,
+          "risk": 0.12374581939799331,
+          "released": 149,
+          "unsupported_releases": 16,
+          "release_error": 0.10738255033557047
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 60,
+          "risk": 0.1671309192200557,
+          "released": 182,
+          "unsupported_releases": 27,
+          "release_error": 0.14835164835164835
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 76,
+          "risk": 0.19047619047619047,
+          "released": 205,
+          "unsupported_releases": 34,
+          "release_error": 0.16585365853658537
+        }
+      },
+      "generator": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 29,
+          "risk": 0.145,
+          "released": 103,
+          "unsupported_releases": 13,
+          "release_error": 0.1262135922330097
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 53,
+          "risk": 0.17725752508361203,
+          "released": 167,
+          "unsupported_releases": 29,
+          "release_error": 0.17365269461077845
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 72,
+          "risk": 0.20055710306406685,
+          "released": 209,
+          "unsupported_releases": 43,
+          "release_error": 0.20574162679425836
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 92,
+          "risk": 0.23057644110275688,
+          "released": 227,
+          "unsupported_releases": 53,
+          "release_error": 0.23348017621145375
+        }
+      },
+      "combined": {
+        "0.5": {
+          "decided": 200,
+          "coverage": 0.5012531328320802,
+          "errors": 11,
+          "risk": 0.055,
+          "released": 98,
+          "unsupported_releases": 5,
+          "release_error": 0.05102040816326531
+        },
+        "0.75": {
+          "decided": 299,
+          "coverage": 0.7493734335839599,
+          "errors": 34,
+          "risk": 0.11371237458193979,
+          "released": 159,
+          "unsupported_releases": 17,
+          "release_error": 0.1069182389937107
+        },
+        "0.9": {
+          "decided": 359,
+          "coverage": 0.899749373433584,
+          "errors": 55,
+          "risk": 0.1532033426183844,
+          "released": 190,
+          "unsupported_releases": 28,
+          "release_error": 0.14736842105263157
+        },
+        "1.0": {
+          "decided": 399,
+          "coverage": 1.0,
+          "errors": 75,
+          "risk": 0.18796992481203006,
+          "released": 214,
+          "unsupported_releases": 38,
+          "release_error": 0.17757009345794392
+        }
+      }
+    }
+  }
+}

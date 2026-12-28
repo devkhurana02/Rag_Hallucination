@@ -4,11 +4,49 @@
 
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-325C80) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-C44138) ![FAISS](https://img.shields.io/badge/Search-FAISS-08766F) ![MLX](https://img.shields.io/badge/Generation-MLX-253949) ![ModernBERT](https://img.shields.io/badge/Detector-ModernBERT-604792)
 
-A local RAG application that shows **what evidence was retrieved, which words may lack support, and when to defer a decision**. A companion study tests what happens when the model writing the answer changes.
+A local RAG application shows **what evidence was retrieved, which words may lack support, and when to defer a decision**. The research compares two detectors and tests whether calibration, abstention and answer revision help when the generator or requested level of detail changes.
 
-**The main finding** — On 399 independently reviewed, substantive answers to fresh questions, a calibrator using score, length and generator lowered Brier error from **0.1275 to 0.1125**. Yet at a 15% global error target it released **0 of 100 detailed Qwen3 answers**. Counting correct flags alone would obscure that failure.
+**Better probability estimates can still leave users without an answer.** On 399 independently reviewed responses, adding length, generator and interaction terms lowered Brier error from **0.1275 to 0.1125**. At a 15% global error target, the policy released **0 of 100 detailed Qwen3 answers**. In a separate five-strategy study, stricter verification produced 31 passing answers, but all 31 were bare answers.
 
-[Run locally](docs/REPRODUCIBILITY.md) · [Watch the demo](docs/screenshots/walkthrough.gif) · [Read the results](docs/RESULTS.md) · [Check the evidence](docs/VERIFICATION.md)
+[Run locally](docs/REPRODUCIBILITY.md) · [Watch the demo](docs/screenshots/walkthrough.gif) · [Research summary](experiments/opening/human_final/study-summary.md) · [Final evaluation PDF](experiments/opening/human_final/opening-evaluation.pdf) · [Verification](docs/VERIFICATION.md)
+
+## Final human evaluation
+
+Two reviewers independently rated **453 distinct answers** for grounding, completeness, coherence and useful detail. They agreed on 1,677 of 1,812 ratings (92.55%). Adjudication resolved all 135 disputed ratings across 128 answers.
+
+We supplied identical evidence for 100 fresh SQuAD questions to Qwen3 and Mistral, yielding 200 detailed drafts. At **18.5% matched coverage**, each strategy returned 13 Qwen3 and 24 Mistral answers. The strategies could choose different drafts. A pass requires support from the passage, a complete answer and coherent wording. A passing explanation also requires useful detail.
+
+![Adjudicated outcomes for five strategies, each returning 37 answers](experiments/opening/human_final/matched-outcomes.png)
+
+| Strategy | Passes per 200 inputs | Passing explanations | Unsupported among 37 returns |
+|---|---:|---:|---:|
+| Adaptive opening verification | 31 (15.5%) | 0 | 5 (13.5%) |
+| Extra-sentence verification | 30 (15.0%) | 8 | 6 (16.2%) |
+| Quality-aware revision | 30 (15.0%) | 11 | 6 (16.2%) |
+| First-sentence extraction | 30 (15.0%) | 6 | 5 (13.5%) |
+| Confidence ranking | 22 (11.0%) | 6 | 14 (37.8%) |
+
+**The primary comparison was inconclusive.** Adaptive verification gained 0.5 percentage points in passes per input over extra-sentence verification. The paired 95% interval was −6.0 to +7.0 points across 5,000 article bootstrap draws. On the 16 inputs both methods answered, each produced 14 passes. The one-pass difference came from which other drafts the methods selected.
+
+**Abstention explained most of the drop in unsupported answers.** Under their own rules, the earlier verifier returned 152 answers and the adaptive method returned 37. Of 29 fewer unsupported returns, 28 came from withholding an answer and one from shortening it. The stricter method also lost 77 passes. We kept the live application’s original policy.
+
+[Full analysis](experiments/opening/human_final/README.md) · [Matched outcomes](experiments/opening/human_final/matched.csv) · [Paired intervals](experiments/opening/human_final/paired.csv) · [Protocol](experiments/opening/protocol.md)
+
+## Research studies
+
+| Study | Finding |
+|---|---|
+| [LettuceDetect and HHEM](experiments/hhem/README.md) | On 399 reused confirmation answers, AUROC was 0.9000 and 0.8285 respectively. Both combined 15% policies released zero detailed Qwen3 answers. |
+| [Selective deletion](experiments/revision/human_final/README.md) | Deletion repaired 11 of 16 unsupported drafts in a selected 19-case analysis. At 181 releases its unsupported share equaled confidence ranking at 11.05%. |
+| [Quality-aware revision](experiments/quality/human_final/README.md) | At 147 returns, the quality-aware method gave 33 passing explanations versus nine for extraction. Extraction gave more overall passes, 101 versus 73. |
+| [Extra-sentence verification](experiments/claim_verify/human_final/README.md) | At 142 returns, checking explanatory claims increased passes from 71 to 91 versus quality-aware revision. Passing explanations fell from 28 to 14. See the [splitter correction](experiments/claim_verify/correction.md). |
+| [Opening verification and abstention](experiments/opening/human_final/README.md) | Reviewers supported 79 of 103 rejected openings. A fixed 72% cutoff returned four more supported answers than the adaptive rule, with the same five unsupported answers. |
+
+The revision studies used different cohorts and release quotas. Compare strategies **within each study**. The supplied-evidence experiments measure grounding against the given passages. The Streamlit application demonstrates the separate live retrieval workflow.
+
+Run `python3 experiments/check_results.py` from the repository root to check the published tables using only the Python standard library. [What the checks cover](docs/VERIFICATION.md)
+
+## Live application
 
 ![Live Evidence desk showing a flagged Qwen3 draft, its highlighted unsupported passage, calibrated score and retrieved sources](docs/screenshots/07_highlighted_spans.png)
 
@@ -69,9 +107,11 @@ flowchart TD
 | Span highlighting | Validate offsets, escape HTML and mark contiguous positives | Python, Streamlit | Implemented |
 | Confidence and abstention | Transform the maximum score and apply one of four policies | Logistic regression | Implemented |
 | Generator and verbosity study | Matched prompts, blinded packets and adjudication | Qwen3, Mistral 7B, HTML/JS | Completed offline |
+| Detector comparison | Replay identical responses and evaluate calibration and release decisions | LettuceDetect, HHEM-2.1-Open | Completed offline |
+| Selective revision | Verify extracted sentences and claims, fall back to a shorter answer or abstain | Qwen3, HHEM, LettuceDetect | Completed offline |
 | Evaluation | Article-grouped validation, paired intervals and release audit | NumPy, SciPy, scikit-learn | Completed offline |
 | Interactive review | Query, evidence, policy selection and drafts | Streamlit | Local application |
-| Evaluation charts | Six regenerated multi-panel figures | Matplotlib | Offline |
+| Evaluation charts | Calibration, release coverage and adjudicated comparisons | Matplotlib, Pillow, ReportLab | Offline |
 | Arbitrary uploads and live multi-generator routing | Possible extensions | — | Unimplemented |
 
 ## Quick start
@@ -161,6 +201,7 @@ Source entry points remain at the root to preserve research imports and provenan
 1. The shift to Qwen3 coincided with lower recall and much shorter answers. Natural length overlap was too limited to isolate generator identity.
 2. Length alone captured much of the combined model's Brier gain and had the best confirmation F1. Score-only had the lowest ECE.
 3. None of 32 frozen policies passed every generator-by-length group. Many detailed-answer errors first appeared after the opening sentence.
+4. On fresh answers, the stricter opening check rejected many supported responses. At equal coverage, quality-aware revision yielded the most passing explanations. The estimated advantage of adaptive verification on total passes remained uncertain.
 
 ## Limitations
 
@@ -168,18 +209,19 @@ The benchmark supplies evidence, while the live app retrieves it. Live risk is u
 
 ## Future improvements
 
-Evaluate fresh retrieved questions with human judgments, compare an independent detector, and test whether removing unsupported details improves release coverage without discarding useful information. Freeze the new evaluation plan before collecting labels.
+Evaluate complete retrieval runs with fresh human judgments. Test whether broader evidence windows preserve supported opening claims, and set minimum availability and explanation targets by generator before collecting new labels. The current 37-answer matched sample leaves substantial uncertainty.
 
 ## Research references
 
 - [RAGTruth, Niu et al.](https://arxiv.org/abs/2401.00396) · [Dataset](https://github.com/ParticleMedia/RAGTruth)
 - [LettuceDetect](https://arxiv.org/abs/2502.17125) · [Detector checkpoint](https://huggingface.co/KRLabsOrg/lettucedect-base-modernbert-en-v1)
+- [Vectara HHEM-2.1-Open](https://huggingface.co/vectara/hallucination_evaluation_model/tree/de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8) · [Scoring protocol](experiments/hhem/protocol.md)
 - [SQuAD, Rajpurkar et al.](https://arxiv.org/abs/1606.05250) · [Dataset](https://rajpurkar.github.io/SQuAD-explorer/)
 - [Exact model revisions and upstream licenses](data/README.md)
 
 ## Acknowledgements
 
-Thanks to the human reviewers and the maintainers of RAGTruth, SQuAD, LettuceDetect, Sentence Transformers, FAISS, MLX, Qwen, Mistral and Streamlit. The [RAGTruth notice](docs/RAGTruth-NOTICE.txt) applies to upstream material.
+Thanks to the human reviewers and the maintainers of RAGTruth, SQuAD, LettuceDetect, Vectara HHEM, Sentence Transformers, FAISS, MLX, Qwen, Mistral and Streamlit. The [RAGTruth notice](docs/RAGTruth-NOTICE.txt) applies to upstream material.
 
 ## Author
 

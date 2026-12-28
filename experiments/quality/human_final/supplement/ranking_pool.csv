@@ -1,0 +1,4 @@
+group,eligible,supported,released,released_supported,max_supported,min_unsupported
+all,199,35,147,34,35,112
+qwen,100,3,72,2,3,69
+mistral,99,32,75,32,32,43

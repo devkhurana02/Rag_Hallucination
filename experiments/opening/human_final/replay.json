@@ -1,0 +1,37 @@
+{
+  "python": "3.11.15",
+  "prior_files": 428,
+  "opening_files": 229,
+  "benchmark_shift": {
+    "baseline": 900,
+    "matched_original": 816,
+    "qwen": 136,
+    "fit": 88,
+    "paired_draws": 2000
+  },
+  "calibration": {
+    "pilot": 128,
+    "development": 400,
+    "confirmation": 399,
+    "policy_rows": 832
+  },
+  "revisions": {
+    "revision": 42,
+    "quality": 436,
+    "corrected_verification": 427
+  },
+  "opening": {
+    "questions": 100,
+    "drafts": 200,
+    "review_items": 453,
+    "matched": {
+      "qwen": 13,
+      "mistral": 24
+    }
+  },
+  "tests": {
+    "research": 95,
+    "application_and_aggregate": 10
+  },
+  "independent_detector": "Verified original archive and raw input joins, six paired cohorts, four metrics per detector, within-arm concordance, all 64 confirmation policies."
+}

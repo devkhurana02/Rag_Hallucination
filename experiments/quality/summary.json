@@ -1,0 +1,91 @@
+{
+  "all": {
+    "n": 200,
+    "refusals": 1,
+    "capped": 0,
+    "original_median_words": 77.0,
+    "length_target": 103,
+    "candidates": 671,
+    "checked": 317,
+    "quality_checks": {
+      "sentence_flag": 187,
+      "eligible": 272,
+      "orphan_reference": 70,
+      "refusal_or_missing_evidence": 20,
+      "topic_change": 12,
+      "unanchored_degree": 82,
+      "little_new_evidence": 9,
+      "low_relevance": 3,
+      "new_number": 4,
+      "low_information": 12
+    },
+    "shared_edits": 133,
+    "identical": 53,
+    "only_quality": 1,
+    "only_first": 26
+  },
+  "qwen": {
+    "n": 100,
+    "refusals": 0,
+    "capped": 0,
+    "original_median_words": 80.5,
+    "length_target": 65,
+    "candidates": 430,
+    "checked": 190,
+    "quality_checks": {
+      "sentence_flag": 125,
+      "eligible": 164,
+      "orphan_reference": 38,
+      "refusal_or_missing_evidence": 20,
+      "topic_change": 11,
+      "unanchored_degree": 54,
+      "little_new_evidence": 7,
+      "low_relevance": 3,
+      "new_number": 3,
+      "low_information": 5
+    },
+    "shared_edits": 71,
+    "identical": 18,
+    "only_quality": 1,
+    "only_first": 16
+  },
+  "mistral": {
+    "n": 100,
+    "refusals": 1,
+    "capped": 0,
+    "original_median_words": 70.0,
+    "length_target": 38,
+    "candidates": 241,
+    "checked": 127,
+    "quality_checks": {
+      "eligible": 108,
+      "orphan_reference": 32,
+      "sentence_flag": 62,
+      "unanchored_degree": 28,
+      "topic_change": 1,
+      "low_information": 7,
+      "little_new_evidence": 2,
+      "new_number": 1
+    },
+    "shared_edits": 62,
+    "identical": 35,
+    "only_quality": 0,
+    "only_first": 10
+  },
+  "unique_reviews": 436,
+  "output_versions": 493,
+  "inputs": {
+    "qwen": {
+      "hhem": 866,
+      "lettuce_drafts": 100,
+      "lettuce_edits": 190,
+      "sentence_groups": 436
+    },
+    "mistral": {
+      "hhem": 547,
+      "lettuce_drafts": 100,
+      "lettuce_edits": 127,
+      "sentence_groups": 292
+    }
+  }
+}

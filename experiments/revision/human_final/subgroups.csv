@@ -1,0 +1,13 @@
+budget,method,model,style,n,released,coverage,edits,rated_edits,unsupported_edits_known,unrated_edits,unsupported_known,proxy_bad,risk_min,risk_max
+15,original,qwen,short,100,63,0.63,0,0,0,0,9,9,0.14285714285714285,0.14285714285714285
+15,original,qwen,detailed,100,0,0.0,0,0,0,0,0,0,,
+15,original,mistral,short,99,89,0.898989898989899,0,0,0,0,6,6,0.06741573033707865,0.06741573033707865
+15,original,mistral,detailed,100,10,0.1,0,0,0,0,0,0,0.0,0.0
+15,selective,qwen,short,100,63,0.63,0,0,0,0,9,9,0.14285714285714285,0.14285714285714285
+15,selective,qwen,detailed,100,5,0.05,5,5,2,0,2,1,0.4,0.4
+15,selective,mistral,short,99,89,0.898989898989899,0,0,0,0,6,6,0.06741573033707865,0.06741573033707865
+15,selective,mistral,detailed,100,24,0.24,14,14,3,0,3,1,0.125,0.125
+15,first_on_matched,qwen,short,100,63,0.63,0,0,0,0,9,9,0.14285714285714285,0.14285714285714285
+15,first_on_matched,qwen,detailed,100,5,0.05,5,5,1,0,1,1,0.2,0.2
+15,first_on_matched,mistral,short,99,89,0.898989898989899,0,0,0,0,6,6,0.06741573033707865,0.06741573033707865
+15,first_on_matched,mistral,detailed,100,24,0.24,14,14,3,0,3,1,0.125,0.125

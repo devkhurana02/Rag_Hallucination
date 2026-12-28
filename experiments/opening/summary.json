@@ -1,0 +1,729 @@
+{
+  "all": {
+    "inputs": 200,
+    "questions": 100,
+    "draft_median_words": 72.5,
+    "drafts_in_range": 97,
+    "refusals": 2,
+    "capped": 0,
+    "routes": {
+      "low_confidence": 12,
+      "opening_rejected": 103,
+      "prior_withheld": 48,
+      "opening": 27,
+      "confidence_fallback": 5,
+      "support_fallback": 3,
+      "intact": 1,
+      "extension": 1
+    },
+    "prior": {
+      "kept_extension": 27,
+      "fallback": 44,
+      "withheld": 48,
+      "opening_only": 59,
+      "original": 22
+    },
+    "opening": {
+      "sentences": 200,
+      "claims": 500,
+      "passed": 53,
+      "multiple": 164,
+      "empty": 3,
+      "echo_removed": 0,
+      "decomposition_issue": 12,
+      "intact_passed": 154,
+      "intact_only_pass": 101,
+      "exclusive_reasons": {
+        "omitted_content": 1,
+        "local_hhem": 43,
+        "claim_hhem": 1,
+        "changed_polarity": 1,
+        "invalid_decomposition": 2,
+        "claim_lettuce": 2,
+        "weak_local_anchor": 2,
+        "changed_qualifier": 1
+      },
+      "reasons": {
+        "claim_hhem": 81,
+        "local_hhem": 133,
+        "sentence_hhem": 41,
+        "weak_local_anchor": 30,
+        "omitted_content": 2,
+        "claim_lettuce": 36,
+        "changed_qualifier": 2,
+        "sentence_lettuce": 18,
+        "unrelated_claim": 1,
+        "invalid_decomposition": 3,
+        "changed_polarity": 2,
+        "compound_not_split": 2,
+        "changed_number": 1
+      }
+    },
+    "offered_opening": {
+      "sentences": 152,
+      "claims": 367,
+      "passed": 49,
+      "multiple": 122,
+      "empty": 3,
+      "echo_removed": 0,
+      "decomposition_issue": 9,
+      "intact_passed": 134,
+      "intact_only_pass": 85,
+      "exclusive_reasons": {
+        "local_hhem": 34,
+        "invalid_decomposition": 2,
+        "changed_qualifier": 1,
+        "claim_lettuce": 1,
+        "weak_local_anchor": 1,
+        "omitted_content": 1,
+        "claim_hhem": 1,
+        "changed_polarity": 1
+      },
+      "reasons": {
+        "local_hhem": 93,
+        "claim_hhem": 54,
+        "sentence_hhem": 18,
+        "weak_local_anchor": 15,
+        "invalid_decomposition": 3,
+        "compound_not_split": 2,
+        "claim_lettuce": 15,
+        "changed_qualifier": 1,
+        "omitted_content": 1,
+        "changed_polarity": 2
+      }
+    },
+    "extension": {
+      "sentences": 71,
+      "claims": 178,
+      "passed": 27,
+      "multiple": 61,
+      "empty": 0,
+      "echo_removed": 5,
+      "decomposition_issue": 5,
+      "intact_passed": 68,
+      "intact_only_pass": 41,
+      "exclusive_reasons": {
+        "local_hhem": 12,
+        "claim_lettuce": 1,
+        "claim_hhem": 1,
+        "unrelated_claim": 1
+      },
+      "reasons": {
+        "claim_hhem": 23,
+        "local_hhem": 40,
+        "weak_local_anchor": 9,
+        "claim_lettuce": 8,
+        "sentence_lettuce": 2,
+        "sentence_hhem": 1,
+        "compound_not_split": 2,
+        "unrelated_claim": 2,
+        "omitted_content": 1
+      }
+    },
+    "tail": {
+      "sentences": 15,
+      "claims": 38,
+      "passed": 5,
+      "multiple": 12,
+      "empty": 0,
+      "echo_removed": 1,
+      "decomposition_issue": 3,
+      "intact_passed": 13,
+      "intact_only_pass": 8,
+      "exclusive_reasons": {
+        "local_hhem": 2,
+        "claim_hhem": 1,
+        "compound_not_split": 1
+      },
+      "reasons": {
+        "claim_hhem": 6,
+        "local_hhem": 7,
+        "sentence_hhem": 2,
+        "claim_lettuce": 1,
+        "unrelated_claim": 2,
+        "weak_local_anchor": 1,
+        "compound_not_split": 1
+      }
+    },
+    "opening_thresholds": {
+      "0.72": 25,
+      "0.84": 24
+    },
+    "eligible_full_thresholds": {
+      "0.72": 25,
+      "0.84": 21
+    },
+    "caution_flags": {
+      "hhem": 24,
+      "anchor": 2
+    },
+    "changed_vs_fixed": 4,
+    "changed_vs_strict": 5
+  },
+  "qwen": {
+    "inputs": 100,
+    "questions": 100,
+    "draft_median_words": 78.5,
+    "drafts_in_range": 59,
+    "refusals": 1,
+    "capped": 0,
+    "routes": {
+      "low_confidence": 7,
+      "opening_rejected": 54,
+      "prior_withheld": 26,
+      "opening": 8,
+      "confidence_fallback": 5
+    },
+    "prior": {
+      "kept_extension": 17,
+      "fallback": 32,
+      "withheld": 26,
+      "opening_only": 25
+    },
+    "opening": {
+      "sentences": 100,
+      "claims": 267,
+      "passed": 21,
+      "multiple": 81,
+      "empty": 1,
+      "echo_removed": 0,
+      "decomposition_issue": 4,
+      "intact_passed": 75,
+      "intact_only_pass": 54,
+      "exclusive_reasons": {
+        "invalid_decomposition": 1,
+        "local_hhem": 24,
+        "weak_local_anchor": 2,
+        "changed_qualifier": 1,
+        "claim_lettuce": 1
+      },
+      "reasons": {
+        "claim_hhem": 43,
+        "local_hhem": 74,
+        "sentence_hhem": 22,
+        "invalid_decomposition": 1,
+        "claim_lettuce": 21,
+        "weak_local_anchor": 17,
+        "sentence_lettuce": 8,
+        "changed_number": 1,
+        "changed_qualifier": 1,
+        "compound_not_split": 1
+      }
+    },
+    "offered_opening": {
+      "sentences": 74,
+      "claims": 195,
+      "passed": 20,
+      "multiple": 61,
+      "empty": 1,
+      "echo_removed": 0,
+      "decomposition_issue": 3,
+      "intact_passed": 63,
+      "intact_only_pass": 43,
+      "exclusive_reasons": {
+        "local_hhem": 18,
+        "invalid_decomposition": 1,
+        "changed_qualifier": 1,
+        "claim_lettuce": 1,
+        "weak_local_anchor": 1
+      },
+      "reasons": {
+        "local_hhem": 50,
+        "claim_hhem": 29,
+        "sentence_hhem": 11,
+        "weak_local_anchor": 9,
+        "invalid_decomposition": 1,
+        "compound_not_split": 1,
+        "claim_lettuce": 10,
+        "changed_qualifier": 1
+      }
+    },
+    "extension": {
+      "sentences": 49,
+      "claims": 115,
+      "passed": 17,
+      "multiple": 41,
+      "empty": 0,
+      "echo_removed": 5,
+      "decomposition_issue": 3,
+      "intact_passed": 47,
+      "intact_only_pass": 30,
+      "exclusive_reasons": {
+        "local_hhem": 10,
+        "claim_lettuce": 1,
+        "claim_hhem": 1
+      },
+      "reasons": {
+        "claim_hhem": 17,
+        "local_hhem": 30,
+        "weak_local_anchor": 8,
+        "claim_lettuce": 6,
+        "sentence_lettuce": 1,
+        "sentence_hhem": 1,
+        "compound_not_split": 2,
+        "unrelated_claim": 1
+      }
+    },
+    "tail": {
+      "sentences": 0,
+      "claims": 0,
+      "passed": 0,
+      "multiple": 0,
+      "empty": 0,
+      "echo_removed": 0,
+      "decomposition_issue": 0,
+      "intact_passed": 0,
+      "intact_only_pass": 0,
+      "exclusive_reasons": {},
+      "reasons": {}
+    },
+    "opening_thresholds": {
+      "0.72": 12,
+      "0.84": 8
+    },
+    "eligible_full_thresholds": {
+      "0.72": 12,
+      "0.84": 8
+    },
+    "caution_flags": {
+      "hhem": 8
+    },
+    "changed_vs_fixed": 3,
+    "changed_vs_strict": 2
+  },
+  "mistral": {
+    "inputs": 100,
+    "questions": 100,
+    "draft_median_words": 58.0,
+    "drafts_in_range": 38,
+    "refusals": 1,
+    "capped": 0,
+    "routes": {
+      "low_confidence": 5,
+      "opening_rejected": 49,
+      "opening": 19,
+      "prior_withheld": 22,
+      "support_fallback": 3,
+      "intact": 1,
+      "extension": 1
+    },
+    "prior": {
+      "opening_only": 34,
+      "withheld": 22,
+      "fallback": 12,
+      "kept_extension": 10,
+      "original": 22
+    },
+    "opening": {
+      "sentences": 100,
+      "claims": 233,
+      "passed": 32,
+      "multiple": 83,
+      "empty": 2,
+      "echo_removed": 0,
+      "decomposition_issue": 8,
+      "intact_passed": 79,
+      "intact_only_pass": 47,
+      "exclusive_reasons": {
+        "omitted_content": 1,
+        "local_hhem": 19,
+        "claim_hhem": 1,
+        "changed_polarity": 1,
+        "invalid_decomposition": 1,
+        "claim_lettuce": 1
+      },
+      "reasons": {
+        "claim_hhem": 38,
+        "local_hhem": 59,
+        "sentence_hhem": 19,
+        "weak_local_anchor": 13,
+        "omitted_content": 2,
+        "claim_lettuce": 15,
+        "changed_qualifier": 1,
+        "sentence_lettuce": 10,
+        "unrelated_claim": 1,
+        "invalid_decomposition": 2,
+        "changed_polarity": 2,
+        "compound_not_split": 1
+      }
+    },
+    "offered_opening": {
+      "sentences": 78,
+      "claims": 172,
+      "passed": 29,
+      "multiple": 61,
+      "empty": 2,
+      "echo_removed": 0,
+      "decomposition_issue": 6,
+      "intact_passed": 71,
+      "intact_only_pass": 42,
+      "exclusive_reasons": {
+        "omitted_content": 1,
+        "local_hhem": 16,
+        "claim_hhem": 1,
+        "changed_polarity": 1,
+        "invalid_decomposition": 1
+      },
+      "reasons": {
+        "claim_hhem": 25,
+        "local_hhem": 43,
+        "claim_lettuce": 5,
+        "omitted_content": 1,
+        "sentence_hhem": 7,
+        "compound_not_split": 1,
+        "changed_polarity": 2,
+        "weak_local_anchor": 6,
+        "invalid_decomposition": 2
+      }
+    },
+    "extension": {
+      "sentences": 22,
+      "claims": 63,
+      "passed": 10,
+      "multiple": 20,
+      "empty": 0,
+      "echo_removed": 0,
+      "decomposition_issue": 2,
+      "intact_passed": 21,
+      "intact_only_pass": 11,
+      "exclusive_reasons": {
+        "local_hhem": 2,
+        "unrelated_claim": 1
+      },
+      "reasons": {
+        "local_hhem": 10,
+        "claim_hhem": 6,
+        "omitted_content": 1,
+        "claim_lettuce": 2,
+        "weak_local_anchor": 1,
+        "sentence_lettuce": 1,
+        "unrelated_claim": 1
+      }
+    },
+    "tail": {
+      "sentences": 15,
+      "claims": 38,
+      "passed": 5,
+      "multiple": 12,
+      "empty": 0,
+      "echo_removed": 1,
+      "decomposition_issue": 3,
+      "intact_passed": 13,
+      "intact_only_pass": 8,
+      "exclusive_reasons": {
+        "local_hhem": 2,
+        "claim_hhem": 1,
+        "compound_not_split": 1
+      },
+      "reasons": {
+        "claim_hhem": 6,
+        "local_hhem": 7,
+        "sentence_hhem": 2,
+        "claim_lettuce": 1,
+        "unrelated_claim": 2,
+        "weak_local_anchor": 1,
+        "compound_not_split": 1
+      }
+    },
+    "opening_thresholds": {
+      "0.84": 16,
+      "0.72": 13
+    },
+    "eligible_full_thresholds": {
+      "0.84": 13,
+      "0.72": 13
+    },
+    "caution_flags": {
+      "hhem": 16,
+      "anchor": 2
+    },
+    "changed_vs_fixed": 1,
+    "changed_vs_strict": 3
+  },
+  "how_why": {
+    "inputs": 102,
+    "questions": 51,
+    "draft_median_words": 75.0,
+    "drafts_in_range": 49,
+    "refusals": 0,
+    "capped": 0,
+    "routes": {
+      "low_confidence": 7,
+      "opening_rejected": 53,
+      "prior_withheld": 23,
+      "opening": 16,
+      "confidence_fallback": 3
+    },
+    "prior": {
+      "kept_extension": 15,
+      "fallback": 20,
+      "withheld": 23,
+      "opening_only": 34,
+      "original": 10
+    },
+    "opening": {
+      "sentences": 102,
+      "claims": 257,
+      "passed": 27,
+      "multiple": 86,
+      "empty": 1,
+      "echo_removed": 0,
+      "decomposition_issue": 7,
+      "intact_passed": 82,
+      "intact_only_pass": 55,
+      "exclusive_reasons": {
+        "omitted_content": 1,
+        "local_hhem": 23,
+        "claim_hhem": 1,
+        "invalid_decomposition": 1,
+        "weak_local_anchor": 1,
+        "changed_qualifier": 1
+      },
+      "reasons": {
+        "omitted_content": 1,
+        "local_hhem": 69,
+        "claim_lettuce": 20,
+        "changed_qualifier": 2,
+        "claim_hhem": 39,
+        "sentence_hhem": 18,
+        "sentence_lettuce": 9,
+        "unrelated_claim": 1,
+        "weak_local_anchor": 14,
+        "changed_polarity": 1,
+        "compound_not_split": 2,
+        "invalid_decomposition": 1
+      }
+    },
+    "offered_opening": {
+      "sentences": 79,
+      "claims": 193,
+      "passed": 26,
+      "multiple": 65,
+      "empty": 1,
+      "echo_removed": 0,
+      "decomposition_issue": 6,
+      "intact_passed": 71,
+      "intact_only_pass": 45,
+      "exclusive_reasons": {
+        "local_hhem": 17,
+        "invalid_decomposition": 1,
+        "changed_qualifier": 1,
+        "omitted_content": 1,
+        "claim_hhem": 1
+      },
+      "reasons": {
+        "local_hhem": 49,
+        "claim_hhem": 27,
+        "sentence_hhem": 8,
+        "weak_local_anchor": 6,
+        "invalid_decomposition": 1,
+        "compound_not_split": 2,
+        "claim_lettuce": 8,
+        "changed_qualifier": 1,
+        "omitted_content": 1,
+        "changed_polarity": 1
+      }
+    },
+    "extension": {
+      "sentences": 35,
+      "claims": 96,
+      "passed": 15,
+      "multiple": 31,
+      "empty": 0,
+      "echo_removed": 4,
+      "decomposition_issue": 0,
+      "intact_passed": 35,
+      "intact_only_pass": 20,
+      "exclusive_reasons": {
+        "local_hhem": 7,
+        "claim_lettuce": 1
+      },
+      "reasons": {
+        "claim_hhem": 12,
+        "local_hhem": 19,
+        "weak_local_anchor": 3,
+        "claim_lettuce": 4
+      }
+    },
+    "tail": {
+      "sentences": 2,
+      "claims": 8,
+      "passed": 0,
+      "multiple": 1,
+      "empty": 0,
+      "echo_removed": 1,
+      "decomposition_issue": 1,
+      "intact_passed": 1,
+      "intact_only_pass": 1,
+      "exclusive_reasons": {},
+      "reasons": {
+        "claim_hhem": 1,
+        "local_hhem": 1,
+        "sentence_hhem": 1,
+        "claim_lettuce": 1,
+        "unrelated_claim": 1
+      }
+    },
+    "opening_thresholds": {
+      "0.72": 13,
+      "0.84": 13
+    },
+    "eligible_full_thresholds": {
+      "0.72": 13,
+      "0.84": 13
+    },
+    "caution_flags": {
+      "hhem": 13,
+      "anchor": 1
+    },
+    "changed_vs_fixed": 2,
+    "changed_vs_strict": 4
+  },
+  "what": {
+    "inputs": 98,
+    "questions": 49,
+    "draft_median_words": 71.0,
+    "drafts_in_range": 48,
+    "refusals": 2,
+    "capped": 0,
+    "routes": {
+      "opening": 11,
+      "opening_rejected": 50,
+      "low_confidence": 5,
+      "prior_withheld": 25,
+      "confidence_fallback": 2,
+      "support_fallback": 3,
+      "intact": 1,
+      "extension": 1
+    },
+    "prior": {
+      "fallback": 24,
+      "kept_extension": 12,
+      "opening_only": 25,
+      "withheld": 25,
+      "original": 12
+    },
+    "opening": {
+      "sentences": 98,
+      "claims": 243,
+      "passed": 26,
+      "multiple": 78,
+      "empty": 2,
+      "echo_removed": 0,
+      "decomposition_issue": 5,
+      "intact_passed": 72,
+      "intact_only_pass": 46,
+      "exclusive_reasons": {
+        "local_hhem": 20,
+        "changed_polarity": 1,
+        "invalid_decomposition": 1,
+        "claim_lettuce": 2,
+        "weak_local_anchor": 1
+      },
+      "reasons": {
+        "claim_hhem": 42,
+        "local_hhem": 64,
+        "sentence_hhem": 23,
+        "weak_local_anchor": 16,
+        "omitted_content": 1,
+        "sentence_lettuce": 9,
+        "claim_lettuce": 16,
+        "invalid_decomposition": 2,
+        "changed_polarity": 1,
+        "changed_number": 1
+      }
+    },
+    "offered_opening": {
+      "sentences": 73,
+      "claims": 174,
+      "passed": 23,
+      "multiple": 57,
+      "empty": 2,
+      "echo_removed": 0,
+      "decomposition_issue": 3,
+      "intact_passed": 63,
+      "intact_only_pass": 40,
+      "exclusive_reasons": {
+        "local_hhem": 17,
+        "claim_lettuce": 1,
+        "weak_local_anchor": 1,
+        "changed_polarity": 1,
+        "invalid_decomposition": 1
+      },
+      "reasons": {
+        "claim_hhem": 27,
+        "local_hhem": 44,
+        "weak_local_anchor": 9,
+        "claim_lettuce": 7,
+        "sentence_hhem": 10,
+        "changed_polarity": 1,
+        "invalid_decomposition": 2
+      }
+    },
+    "extension": {
+      "sentences": 36,
+      "claims": 82,
+      "passed": 12,
+      "multiple": 30,
+      "empty": 0,
+      "echo_removed": 1,
+      "decomposition_issue": 5,
+      "intact_passed": 33,
+      "intact_only_pass": 21,
+      "exclusive_reasons": {
+        "local_hhem": 5,
+        "claim_hhem": 1,
+        "unrelated_claim": 1
+      },
+      "reasons": {
+        "claim_hhem": 11,
+        "claim_lettuce": 4,
+        "local_hhem": 21,
+        "sentence_lettuce": 2,
+        "sentence_hhem": 1,
+        "weak_local_anchor": 6,
+        "compound_not_split": 2,
+        "unrelated_claim": 2,
+        "omitted_content": 1
+      }
+    },
+    "tail": {
+      "sentences": 13,
+      "claims": 30,
+      "passed": 5,
+      "multiple": 11,
+      "empty": 0,
+      "echo_removed": 0,
+      "decomposition_issue": 2,
+      "intact_passed": 12,
+      "intact_only_pass": 7,
+      "exclusive_reasons": {
+        "local_hhem": 2,
+        "claim_hhem": 1,
+        "compound_not_split": 1
+      },
+      "reasons": {
+        "local_hhem": 6,
+        "claim_hhem": 5,
+        "sentence_hhem": 1,
+        "weak_local_anchor": 1,
+        "compound_not_split": 1,
+        "unrelated_claim": 1
+      }
+    },
+    "opening_thresholds": {
+      "0.84": 11,
+      "0.72": 12
+    },
+    "eligible_full_thresholds": {
+      "0.84": 8,
+      "0.72": 12
+    },
+    "caution_flags": {
+      "hhem": 11,
+      "anchor": 1
+    },
+    "changed_vs_fixed": 2,
+    "changed_vs_strict": 1
+  }
+}

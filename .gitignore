@@ -1,5 +1,6 @@
 .*
 !.gitignore
+!.gitattributes
 !.env.example
 __pycache__/
 *.py[cod]
@@ -17,12 +18,22 @@ __pycache__/
 *.npz
 *.model
 *.pdf
+# Only the reviewed aggregate report and its two vector figures are public.
+!/experiments/opening/human_final/opening-evaluation.pdf
+!/experiments/opening/human_final/matched-outcomes.pdf
+!/experiments/opening/human_final/paired-effects.pdf
 *.ipynb
 node_modules/
 build/
 dist/
 data/*
 !data/README.md
+# Exact copy of the published coefficients required by the frozen policy tests.
+!data/confirm400/
+data/confirm400/*
+!data/confirm400/frozen/
+data/confirm400/frozen/*
+!data/confirm400/frozen/models.json
 reports/**
 !reports/dataset_revision.txt
 

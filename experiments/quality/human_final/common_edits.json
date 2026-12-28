@@ -1,0 +1,80 @@
+{
+  "both": {
+    "n": 133,
+    "original": {
+      "supported": 17,
+      "complete": 130,
+      "coherent": 106,
+      "useful": 82,
+      "bare": 1,
+      "distracting": 50,
+      "partial": 3,
+      "unanswered": 0,
+      "joint": 17,
+      "joint_useful": 15
+    },
+    "quality": {
+      "supported": 75,
+      "complete": 111,
+      "coherent": 120,
+      "useful": 51,
+      "bare": 58,
+      "distracting": 24,
+      "partial": 20,
+      "unanswered": 2,
+      "joint": 61,
+      "joint_useful": 26
+    },
+    "first": {
+      "supported": 103,
+      "complete": 104,
+      "coherent": 130,
+      "useful": 3,
+      "bare": 130,
+      "distracting": 0,
+      "partial": 24,
+      "unanswered": 5,
+      "joint": 88,
+      "joint_useful": 2
+    }
+  },
+  "distinct": {
+    "n": 80,
+    "original": {
+      "supported": 10,
+      "complete": 77,
+      "coherent": 58,
+      "useful": 42,
+      "bare": 0,
+      "distracting": 38,
+      "partial": 3,
+      "unanswered": 0,
+      "joint": 10,
+      "joint_useful": 10
+    },
+    "quality": {
+      "supported": 35,
+      "complete": 64,
+      "coherent": 69,
+      "useful": 48,
+      "bare": 8,
+      "distracting": 24,
+      "partial": 15,
+      "unanswered": 1,
+      "joint": 24,
+      "joint_useful": 24
+    },
+    "first": {
+      "supported": 63,
+      "complete": 57,
+      "coherent": 79,
+      "useful": 0,
+      "bare": 80,
+      "distracting": 0,
+      "partial": 19,
+      "unanswered": 4,
+      "joint": 51,
+      "joint_useful": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+group,policy,comparison,both,different_text,only_left,only_right
+all,quality,first,127,67,20,20
+all,quality,ranked,117,104,30,30
+all,first,ranked,114,101,33,33
+all,quality_natural,first_natural,146,80,1,26
+qwen,quality,first,61,44,11,11
+qwen,quality,ranked,58,58,14,14
+qwen,first,ranked,55,55,17,17
+qwen,quality_natural,first_natural,71,53,1,16
+mistral,quality,first,66,23,9,9
+mistral,quality,ranked,59,46,16,16
+mistral,first,ranked,59,46,16,16
+mistral,quality_natural,first_natural,75,27,0,10

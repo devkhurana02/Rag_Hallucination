@@ -1,0 +1,570 @@
+{
+  "lettuce": {
+    "shift": {
+      "calibrated": {
+        "n": 136,
+        "positives": 30,
+        "tp": 9,
+        "fp": 11,
+        "fn": 21,
+        "tn": 95,
+        "precision": 0.45,
+        "recall": 0.3,
+        "f1": 0.36,
+        "auroc": 0.7062893081761006,
+        "ece": 0.09637713951342408,
+        "brier": 0.16006555945933743
+      },
+      "policies": {
+        "10": {
+          "threshold": 1.01,
+          "coverage": 0.0,
+          "risk": null,
+          "accepted": 0,
+          "errors": 0,
+          "decisions": {
+            "Abstain": 136
+          },
+          "unsupported_releases": 0,
+          "released": 0,
+          "release_error": null,
+          "raw_misses": {
+            "Abstain": 25
+          }
+        },
+        "15": {
+          "threshold": 0.69,
+          "coverage": 0.6985294117647058,
+          "risk": 0.14736842105263157,
+          "accepted": 95,
+          "errors": 14,
+          "decisions": {
+            "Supported": 85,
+            "Abstain": 41,
+            "Flagged": 10
+          },
+          "unsupported_releases": 11,
+          "released": 85,
+          "release_error": 0.12941176470588237,
+          "raw_misses": {
+            "Supported": 11,
+            "Abstain": 12,
+            "Flagged": 2
+          }
+        },
+        "20": {
+          "threshold": 0.61,
+          "coverage": 0.8602941176470589,
+          "risk": 0.18803418803418803,
+          "accepted": 117,
+          "errors": 22,
+          "decisions": {
+            "Supported": 103,
+            "Abstain": 19,
+            "Flagged": 14
+          },
+          "unsupported_releases": 16,
+          "released": 103,
+          "release_error": 0.1553398058252427,
+          "raw_misses": {
+            "Supported": 16,
+            "Abstain": 6,
+            "Flagged": 3
+          }
+        },
+        "25": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "risk": 0.23529411764705882,
+          "accepted": 136,
+          "errors": 32,
+          "decisions": {
+            "Supported": 116,
+            "Flagged": 20
+          },
+          "unsupported_releases": 21,
+          "released": 116,
+          "release_error": 0.1810344827586207,
+          "raw_misses": {
+            "Supported": 21,
+            "Flagged": 4
+          }
+        }
+      }
+    },
+    "matched": {
+      "calibrated": {
+        "n": 816,
+        "positives": 147,
+        "tp": 134,
+        "fp": 214,
+        "fn": 13,
+        "tn": 455,
+        "precision": 0.3850574712643678,
+        "recall": 0.9115646258503401,
+        "f1": 0.5414141414141415,
+        "auroc": 0.903099356334462,
+        "ece": 0.3153547385141804,
+        "brier": 0.19541330562268558
+      },
+      "policies": {
+        "10": {
+          "threshold": 1.01,
+          "coverage": 0.0,
+          "risk": null,
+          "accepted": 0,
+          "errors": 0,
+          "decisions": {
+            "Abstain": 816
+          },
+          "unsupported_releases": 0,
+          "released": 0,
+          "release_error": null,
+          "raw_misses": {
+            "Abstain": 45
+          }
+        },
+        "15": {
+          "threshold": 0.69,
+          "coverage": 0.5196078431372549,
+          "risk": 0.21226415094339623,
+          "accepted": 424,
+          "errors": 90,
+          "decisions": {
+            "Abstain": 392,
+            "Flagged": 198,
+            "Supported": 226
+          },
+          "unsupported_releases": 3,
+          "released": 226,
+          "release_error": 0.01327433628318584,
+          "raw_misses": {
+            "Abstain": 33,
+            "Flagged": 9,
+            "Supported": 3
+          }
+        },
+        "20": {
+          "threshold": 0.61,
+          "coverage": 0.7144607843137255,
+          "risk": 0.2281303602058319,
+          "accepted": 583,
+          "errors": 133,
+          "decisions": {
+            "Supported": 336,
+            "Flagged": 247,
+            "Abstain": 233
+          },
+          "unsupported_releases": 5,
+          "released": 336,
+          "release_error": 0.01488095238095238,
+          "raw_misses": {
+            "Abstain": 23,
+            "Flagged": 17,
+            "Supported": 5
+          }
+        },
+        "25": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "risk": 0.27818627450980393,
+          "accepted": 816,
+          "errors": 227,
+          "decisions": {
+            "Supported": 468,
+            "Flagged": 348
+          },
+          "unsupported_releases": 13,
+          "released": 468,
+          "release_error": 0.027777777777777776,
+          "raw_misses": {
+            "Flagged": 32,
+            "Supported": 13
+          }
+        }
+      }
+    },
+    "verbosity": {
+      "calibrated": {
+        "n": 128,
+        "positives": 60,
+        "tp": 47,
+        "fp": 11,
+        "fn": 13,
+        "tn": 57,
+        "precision": 0.8103448275862069,
+        "recall": 0.7833333333333333,
+        "f1": 0.7966101694915254,
+        "auroc": 0.8830882352941176,
+        "ece": 0.07853485054487884,
+        "brier": 0.14202954594579806
+      },
+      "policies": {
+        "10": {
+          "threshold": 1.01,
+          "coverage": 0.0,
+          "risk": null,
+          "accepted": 0,
+          "errors": 0,
+          "decisions": {
+            "Abstain": 128
+          },
+          "unsupported_releases": 0,
+          "released": 0,
+          "release_error": null,
+          "raw_misses": {
+            "Abstain": 30
+          }
+        },
+        "15": {
+          "threshold": 0.69,
+          "coverage": 0.6484375,
+          "risk": 0.10843373493975904,
+          "accepted": 83,
+          "errors": 9,
+          "decisions": {
+            "Flagged": 37,
+            "Supported": 46,
+            "Abstain": 45
+          },
+          "unsupported_releases": 5,
+          "released": 46,
+          "release_error": 0.10869565217391304,
+          "raw_misses": {
+            "Abstain": 22,
+            "Supported": 5,
+            "Flagged": 3
+          }
+        },
+        "20": {
+          "threshold": 0.61,
+          "coverage": 0.8359375,
+          "risk": 0.1588785046728972,
+          "accepted": 107,
+          "errors": 17,
+          "decisions": {
+            "Flagged": 48,
+            "Supported": 59,
+            "Abstain": 21
+          },
+          "unsupported_releases": 9,
+          "released": 59,
+          "release_error": 0.15254237288135594,
+          "raw_misses": {
+            "Abstain": 11,
+            "Flagged": 10,
+            "Supported": 9
+          }
+        },
+        "25": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "risk": 0.1875,
+          "accepted": 128,
+          "errors": 24,
+          "decisions": {
+            "Flagged": 58,
+            "Supported": 70
+          },
+          "unsupported_releases": 13,
+          "released": 70,
+          "release_error": 0.18571428571428572,
+          "raw_misses": {
+            "Flagged": 17,
+            "Supported": 13
+          }
+        }
+      }
+    }
+  },
+  "hhem": {
+    "shift": {
+      "calibrated": {
+        "n": 136,
+        "positives": 30,
+        "tp": 12,
+        "fp": 8,
+        "fn": 18,
+        "tn": 98,
+        "precision": 0.6,
+        "recall": 0.4,
+        "f1": 0.48,
+        "auroc": 0.7273584905660377,
+        "ece": 0.09931295540862176,
+        "brier": 0.1526202953389241
+      },
+      "policies": {
+        "10": {
+          "threshold": 0.77,
+          "coverage": 0.5735294117647058,
+          "risk": 0.16666666666666666,
+          "accepted": 78,
+          "errors": 13,
+          "decisions": {
+            "Supported": 70,
+            "Abstain": 58,
+            "Flagged": 8
+          },
+          "unsupported_releases": 10,
+          "released": 70,
+          "release_error": 0.14285714285714285,
+          "raw_misses": {
+            "Supported": 10,
+            "Abstain": 15,
+            "Flagged": 2
+          }
+        },
+        "15": {
+          "threshold": 0.71,
+          "coverage": 0.7058823529411765,
+          "risk": 0.14583333333333334,
+          "accepted": 96,
+          "errors": 14,
+          "decisions": {
+            "Supported": 88,
+            "Abstain": 40,
+            "Flagged": 8
+          },
+          "unsupported_releases": 11,
+          "released": 88,
+          "release_error": 0.125,
+          "raw_misses": {
+            "Supported": 11,
+            "Abstain": 14,
+            "Flagged": 2
+          }
+        },
+        "20": {
+          "threshold": 0.61,
+          "coverage": 0.8676470588235294,
+          "risk": 0.15254237288135594,
+          "accepted": 118,
+          "errors": 18,
+          "decisions": {
+            "Supported": 106,
+            "Abstain": 18,
+            "Flagged": 12
+          },
+          "unsupported_releases": 13,
+          "released": 106,
+          "release_error": 0.12264150943396226,
+          "raw_misses": {
+            "Supported": 13,
+            "Abstain": 10,
+            "Flagged": 4
+          }
+        },
+        "25": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "risk": 0.19117647058823528,
+          "accepted": 136,
+          "errors": 26,
+          "decisions": {
+            "Supported": 116,
+            "Flagged": 20
+          },
+          "unsupported_releases": 18,
+          "released": 116,
+          "release_error": 0.15517241379310345,
+          "raw_misses": {
+            "Supported": 18,
+            "Flagged": 9
+          }
+        }
+      }
+    },
+    "matched": {
+      "calibrated": {
+        "n": 816,
+        "positives": 147,
+        "tp": 125,
+        "fp": 198,
+        "fn": 22,
+        "tn": 471,
+        "precision": 0.38699690402476783,
+        "recall": 0.8503401360544217,
+        "f1": 0.5319148936170213,
+        "auroc": 0.8563802202495348,
+        "ece": 0.2833440912912276,
+        "brier": 0.1937691040094109
+      },
+      "policies": {
+        "10": {
+          "threshold": 0.77,
+          "coverage": 0.4571078431372549,
+          "risk": 0.2037533512064343,
+          "accepted": 373,
+          "errors": 76,
+          "decisions": {
+            "Abstain": 443,
+            "Supported": 215,
+            "Flagged": 158
+          },
+          "unsupported_releases": 8,
+          "released": 215,
+          "release_error": 0.037209302325581395,
+          "raw_misses": {
+            "Supported": 8,
+            "Abstain": 49,
+            "Flagged": 9
+          }
+        },
+        "15": {
+          "threshold": 0.71,
+          "coverage": 0.5919117647058824,
+          "risk": 0.20496894409937888,
+          "accepted": 483,
+          "errors": 99,
+          "decisions": {
+            "Abstain": 333,
+            "Supported": 291,
+            "Flagged": 192
+          },
+          "unsupported_releases": 10,
+          "released": 291,
+          "release_error": 0.03436426116838488,
+          "raw_misses": {
+            "Supported": 10,
+            "Abstain": 34,
+            "Flagged": 22
+          }
+        },
+        "20": {
+          "threshold": 0.61,
+          "coverage": 0.7855392156862745,
+          "risk": 0.22308892355694226,
+          "accepted": 641,
+          "errors": 143,
+          "decisions": {
+            "Abstain": 175,
+            "Supported": 399,
+            "Flagged": 242
+          },
+          "unsupported_releases": 14,
+          "released": 399,
+          "release_error": 0.03508771929824561,
+          "raw_misses": {
+            "Supported": 14,
+            "Flagged": 32,
+            "Abstain": 20
+          }
+        },
+        "25": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "risk": 0.2696078431372549,
+          "accepted": 816,
+          "errors": 220,
+          "decisions": {
+            "Supported": 493,
+            "Flagged": 323
+          },
+          "unsupported_releases": 22,
+          "released": 493,
+          "release_error": 0.04462474645030426,
+          "raw_misses": {
+            "Supported": 22,
+            "Flagged": 44
+          }
+        }
+      }
+    },
+    "verbosity": {
+      "calibrated": {
+        "n": 128,
+        "positives": 60,
+        "tp": 40,
+        "fp": 19,
+        "fn": 20,
+        "tn": 49,
+        "precision": 0.6779661016949152,
+        "recall": 0.6666666666666666,
+        "f1": 0.6722689075630253,
+        "auroc": 0.7779411764705882,
+        "ece": 0.1052660146397598,
+        "brier": 0.19221616338737738
+      },
+      "policies": {
+        "10": {
+          "threshold": 0.77,
+          "coverage": 0.3671875,
+          "risk": 0.14893617021276595,
+          "accepted": 47,
+          "errors": 7,
+          "decisions": {
+            "Flagged": 26,
+            "Supported": 21,
+            "Abstain": 81
+          },
+          "unsupported_releases": 2,
+          "released": 21,
+          "release_error": 0.09523809523809523,
+          "raw_misses": {
+            "Flagged": 6,
+            "Abstain": 37,
+            "Supported": 2
+          }
+        },
+        "15": {
+          "threshold": 0.71,
+          "coverage": 0.53125,
+          "risk": 0.17647058823529413,
+          "accepted": 68,
+          "errors": 12,
+          "decisions": {
+            "Flagged": 31,
+            "Supported": 37,
+            "Abstain": 60
+          },
+          "unsupported_releases": 7,
+          "released": 37,
+          "release_error": 0.1891891891891892,
+          "raw_misses": {
+            "Flagged": 11,
+            "Abstain": 27,
+            "Supported": 7
+          }
+        },
+        "20": {
+          "threshold": 0.61,
+          "coverage": 0.8046875,
+          "risk": 0.2621359223300971,
+          "accepted": 103,
+          "errors": 27,
+          "decisions": {
+            "Flagged": 46,
+            "Supported": 57,
+            "Abstain": 25
+          },
+          "unsupported_releases": 13,
+          "released": 57,
+          "release_error": 0.22807017543859648,
+          "raw_misses": {
+            "Flagged": 17,
+            "Supported": 13,
+            "Abstain": 15
+          }
+        },
+        "25": {
+          "threshold": 0.5,
+          "coverage": 1.0,
+          "risk": 0.3046875,
+          "accepted": 128,
+          "errors": 39,
+          "decisions": {
+            "Flagged": 59,
+            "Supported": 69
+          },
+          "unsupported_releases": 20,
+          "released": 69,
+          "release_error": 0.2898550724637681,
+          "raw_misses": {
+            "Flagged": 25,
+            "Supported": 20
+          }
+        }
+      }
+    }
+  }
+}

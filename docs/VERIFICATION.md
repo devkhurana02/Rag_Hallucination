@@ -2,7 +2,21 @@
 
 [Overview](../README.md) · [Run the checks](REPRODUCIBILITY.md) · [Results](RESULTS.md)
 
-## What was executed for this repository
+## Final study verification
+
+| Check | Verified result |
+|---|---|
+| Public checkout | 88 tests passed, 17 tests skipped because local data or study archives were absent, zero failures |
+| Private research workspace | 95 research tests and 10 application or aggregate tests passed without skips |
+| Review integrity | Reconstructed 453 distinct items from the two forms, confirmed all 135 resolved fields across 128 answers and preserved 1,677 agreed ratings |
+| Final analysis | Recomputed 90 policy rows, 280 paired estimates and 70 gain/loss comparisons across the full cohort and subgroups |
+| Earlier studies | Verified 428 prior report files and 229 opening-study files against their manifests. Replayed benchmark, shift, calibration, confirmation and previous revision analyses from stored inputs |
+
+The two test counts describe different environments for the same 105 tests. The [replay record](../experiments/opening/human_final/replay.json) documents the private run. The [independent final audit](../opening_final.py) matches the original reviewer forms by displayed content and checks the frozen choices, adjudication and bootstrap intervals.
+
+From a fresh checkout, run `python3 experiments/check_results.py` to cross-check aggregate tables without dependencies or downloads. For the full public test suite, follow the [environment setup](REPRODUCIBILITY.md) and run `.venv/bin/python -B -m unittest` from the repository root. The policy tests use a byte-identical copy of the [published fit](../configs/confirmatory.json). Some synthetic review tests print temporary example paths. They never populate the private study archive.
+
+## Earlier application and calibration verification
 
 | Check | Result |
 |---|---|
@@ -16,7 +30,7 @@
 | Aggregate evidence | Checked AUROC and all four Brier scores during extraction. Rebuilt six figures. Unit tests check score bins, constraint counts and release arithmetic |
 | Documentation | Rendered six Mermaid graphs in a local Chrome session. Verified relative targets and decoded image assets |
 
-### Test runs
+### Original 49-test suite
 
 Executed `.venv/bin/python -B -m unittest` from the project root in each layout with the same code. These are different environments for the same 49 tests, so the counts should not be added.
 

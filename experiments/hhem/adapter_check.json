@@ -1,0 +1,8 @@
+{
+  "n": 15,
+  "max_absolute_difference": 7.152557373046875e-07,
+  "same_decisions": 15,
+  "device": "cpu",
+  "check": "Shortest, median and longest input per cohort, Vectara predict one at a time vs local batched MPS",
+  "raw": "78b41d9b58b3330f3e24cd7b5412a99cf8438bae16211854923700b21171e5f2"
+}

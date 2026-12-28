@@ -1,0 +1,17 @@
+{
+  "created": "2026-12-27T07:09:57.109317+00:00",
+  "hashes": {
+    "reports/detector_comparison/predictions.jsonl": "78b41d9b58b3330f3e24cd7b5412a99cf8438bae16211854923700b21171e5f2",
+    "reports/detector_comparison/run.json": "7524ba63d3e336f00ba5f33bfb135d93f1de6c66f8c1a91f8dcc8ce3d7c6492b"
+  },
+  "counts": {
+    "benchmark": 900,
+    "shift": 250,
+    "verbosity": 128,
+    "calibration400": 400,
+    "confirm400": 400
+  },
+  "max_tokens": 1017,
+  "over_512": 436,
+  "n": 2078
+}

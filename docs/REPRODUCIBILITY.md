@@ -2,7 +2,13 @@
 
 [Verification record](VERIFICATION.md) · [Study design](EXPERIMENTS.md) · [Raw data sources](../data/README.md)
 
-Choose a path. **Figures** need only published aggregates. **Benchmark** needs RAGTruth and the detector. **Live application** adds the encoder and Qwen3. **Human studies** need fresh review or access to the matching private archive. Use a fresh checkout for a new experiment. Some scripts replace generated files and others reject existing destinations. Do not run over a completed study.
+Choose a path. **Public checks** need only Python 3.11 and the published tables. **Benchmark** needs RAGTruth and the detector. **Live application** adds the encoder and Qwen3. **Human studies** need fresh review or access to the matching private archive. Some scripts replace generated files and others reject existing destinations. Do not run over a completed study.
+
+## Verify the published findings
+
+From a checkout, run `python3 experiments/check_results.py`. This checks aggregate arithmetic, the five release quotas, outcome counts, selection breakdowns, paired point estimates and consistency between the study tables and consolidated copies. Recomputing the bootstrap distributions requires the original article-level records.
+
+The [study summary](../experiments/opening/human_final/study-summary.md) links the cross-study tables. The [human evaluation](../experiments/opening/human_final/README.md) links the detailed results and audit commands. The final figures are available as vector PDFs for [outcomes](../experiments/opening/human_final/matched-outcomes.pdf) and [paired effects](../experiments/opening/human_final/paired-effects.pdf). The [report renderer](../opening_publication.py) uses the private archive layout, ReportLab and the local Arial and Georgia fonts. ReportLab is optional for the application and public checks.
 
 ## 1 · Clone and install
 
@@ -84,6 +90,14 @@ The default budget is 10%. The last command creates `reports/shift_final/`. It d
 
 ## 5 · Controlled generation and two-reviewer studies
 
+For **new training**, use a separate study directory from the start. The normal checkout ships a copy of the historical coefficients for tests, while `confirm400.py freeze` requires a new output directory. Export a clean source tree without the test fixture, then run the installation, data preparation and generation steps there. This keeps the published coefficients intact.
+
+```sh
+study=$(mktemp -d)
+git archive HEAD -- . ':(exclude)data/confirm400' | tar -x -C "$study"
+cd "$study"
+```
+
 First follow the [SQuAD download instructions](../data/README.md). The historical streamed Mistral loader needs pinned metadata in `data/verbosity/mistral_files`. It uses curl to stream and checksum approximately 4.08 GB of weights during loading. It requires network access even after the live cache is populated.
 
 ```sh
@@ -140,6 +154,18 @@ With access to an already completed archive, the reducer below reads it without 
 ```
 
 The committed summaries allow independent plotting and aggregate consistency checks. Reconstructing human judgments, paired bootstrap samples or arbitrary new thresholds from aggregates alone is impossible.
+
+## 6 · Offline detector and revision studies
+
+The follow-up scripts reuse previous sealed runs. Their command guides use a private workspace containing the repository at `Rag_Hall/`, alongside the historical `data/` and `reports/` trees. The public tables support result checks without these inputs. Exact replay depends on the private inputs and matching versions.
+
+| Study | Protocol or commands | Published results |
+|---|---|---|
+| HHEM | [Paired design](../experiments/hhem/protocol.md) | [Detector comparison](../experiments/hhem/README.md) |
+| Selective revision | [Reproduce](../experiments/revision/reproduce.md) | [Human assessment](../experiments/revision/human_final/README.md) |
+| Quality-aware selection | [Reproduce](../experiments/quality/reproduce.md) | [Three strategies](../experiments/quality/human_final/README.md) |
+| Extra-sentence checks | [Reproduce](../experiments/claim_verify/reproduce.md) · [Correction](../experiments/claim_verify/correction.md) | [Four strategies](../experiments/claim_verify/human_final/README.md) |
+| Opening verification | [Reproduce](../experiments/opening/reproduce.md) | [Five strategies](../experiments/opening/human_final/README.md) |
 
 ## Troubleshooting
 

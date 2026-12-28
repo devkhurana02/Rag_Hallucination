@@ -35,3 +35,9 @@ The nested JSON contains articles, paragraphs and question IDs. Sampling uses 32
 | [Mistral 7B Instruct v0.3 MLX 4-bit](https://huggingface.co/mlx-community/Mistral-7B-Instruct-v0.3-4bit) | Second model family for the crossed study, [upstream](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) | `a4b8f870474b0eb527f466a03fbc187830d271f5` | Apache-2.0 |
 
 Use `.venv/bin/python cache_models.py` for the live snapshots. Mistral is only needed for offline generation. See [reproduction steps](../docs/REPRODUCIBILITY.md). The spelling `lettucedect` is the actual checkpoint identifier.
+
+## Offline verification studies
+
+The [HHEM comparison](../experiments/hhem/README.md) uses [Vectara HHEM-2.1-Open](https://huggingface.co/vectara/hallucination_evaluation_model/tree/de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8). The [run manifest](../experiments/hhem/run.json) records model and tokenizer revisions, file hashes, prompt and software versions. The [opening verification protocol](../experiments/opening/protocol.md) explains how later studies use both detectors. These modules run offline.
+
+The [frozen parameter fixture](confirm400/frozen/models.json) duplicates [the published calibrators](../configs/confirmatory.json) byte for byte for the policy tests. It contains fitted coefficients and thresholds only. Study-specific drafts, generation batches, raw detector output, review keys and individual ratings stay local. Start a new training run in a [separate study directory](../docs/REPRODUCIBILITY.md).

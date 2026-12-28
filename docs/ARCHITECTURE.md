@@ -98,6 +98,12 @@ flowchart TD
 
 Arrows describe data dependencies. Confirmation scoring occurred after the review exports arrived. The scoring script reads no review labels. [confirm400.py](../confirm400.py) checks development provenance, [confirm_predict.py](../confirm_predict.py) validates the prediction archive and [confirm_evaluate.py](../confirm_evaluate.py) applies the frozen models. The [published parameters](../configs/confirmatory.json) are a portable copy of the full-development fit.
 
+## Offline answer revision
+
+The [second detector](../experiments/hhem/README.md) scores a passage and response with HHEM. Later experiments use that score alongside LettuceDetect to check candidate sentences. The [final policy](../opening_policy.py) tests the opening and its claims before retaining an answer, falling back to the exact opening, or withholding it. A Qwen3 splitter supplies diagnostic statements only. Reviewers judge the text actually available to the user.
+
+The [analysis](../opening_human.py) joins the frozen choices to separately adjudicated labels. [Independent checks](../opening_final.py) reconstruct the joins from the displayed forms and verify the totals and intervals. These offline modules leave the Streamlit inference path unchanged.
+
 ## Repository map
 
 | Location | Responsibility |
@@ -106,6 +112,6 @@ Arrows describe data dependencies. Confirmation scoring occurred after the revie
 | `review.template.html`, `verbosity_restore.js` | Local annotation interface and review-state handling |
 | `tests/` | Unit, consistency and conditional archive tests |
 | `configs/`, `.streamlit/` | Fitted parameters, operating policies and interface settings |
-| `data/`, `reports/` | Local inputs and generated outputs. Only instructions and a dataset revision are tracked |
-| `experiments/` | Aggregate evidence, reducer and figure builder |
+| `data/`, `reports/` | Local inputs and generated outputs. Tracked files include the guide, a copy of the public calibration coefficients for tests and the dataset revision |
+| `experiments/` | Aggregate evidence, model comparisons, protocols, adjudicated results, figures and [public checks](../experiments/check_results.py) |
 | `docs/` | Technical guides, captures and figures |

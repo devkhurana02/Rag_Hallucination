@@ -1,0 +1,78 @@
+{
+  "10": {
+    "slope": 0.30436275980315264,
+    "intercept": 1.100196971176144,
+    "feature": "logit(clip(raw_score, 1e-6, 1-1e-6))",
+    "folds": 5,
+    "n": 88,
+    "positives": 24,
+    "budget": 0.1,
+    "oof_policy": {
+      "threshold": null,
+      "coverage": 0.0,
+      "risk": null,
+      "accepted": 0,
+      "errors": 0
+    },
+    "lower": null,
+    "upper": null,
+    "abstain_all": true
+  },
+  "15": {
+    "slope": 0.30436275980315264,
+    "intercept": 1.100196971176144,
+    "feature": "logit(clip(raw_score, 1e-6, 1-1e-6))",
+    "folds": 5,
+    "n": 88,
+    "positives": 24,
+    "budget": 0.15,
+    "oof_policy": {
+      "threshold": 0.69,
+      "coverage": 0.7613636363636364,
+      "risk": 0.14925373134328357,
+      "accepted": 67,
+      "errors": 10
+    },
+    "lower": 0.31,
+    "upper": 0.69,
+    "abstain_all": false
+  },
+  "20": {
+    "slope": 0.30436275980315264,
+    "intercept": 1.100196971176144,
+    "feature": "logit(clip(raw_score, 1e-6, 1-1e-6))",
+    "folds": 5,
+    "n": 88,
+    "positives": 24,
+    "budget": 0.2,
+    "oof_policy": {
+      "threshold": 0.61,
+      "coverage": 0.8636363636363636,
+      "risk": 0.19736842105263158,
+      "accepted": 76,
+      "errors": 15
+    },
+    "lower": 0.39,
+    "upper": 0.61,
+    "abstain_all": false
+  },
+  "25": {
+    "slope": 0.30436275980315264,
+    "intercept": 1.100196971176144,
+    "feature": "logit(clip(raw_score, 1e-6, 1-1e-6))",
+    "folds": 5,
+    "n": 88,
+    "positives": 24,
+    "budget": 0.25,
+    "oof_policy": {
+      "threshold": 0.5,
+      "coverage": 1.0,
+      "risk": 0.25,
+      "accepted": 88,
+      "errors": 22
+    },
+    "lower": 0.5,
+    "upper": 0.5,
+    "abstain_all": false
+  }
+}

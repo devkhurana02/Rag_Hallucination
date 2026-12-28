@@ -1,0 +1,9 @@
+comparator,method,exclusive,n,original_words,released_words,unmarked_words,retained_unmarked,retained_share,originally_bad,residual
+first,selective,0,19,1452,438,1075,436,0.4055813953488372,16,2
+first,first,94,19,1452,377,1075,375,0.3488372093023256,16,2
+prefix,selective,0,19,1452,438,1075,436,0.4055813953488372,16,2
+prefix,prefix,14,19,1452,377,1075,375,0.3488372093023256,16,2
+fixed_length,selective,14,5,328,125,228,125,0.5482456140350878,5,0
+fixed_length,fixed_length,0,5,328,125,228,125,0.5482456140350878,5,0
+clause,selective,0,19,1452,438,1075,436,0.4055813953488372,16,2
+clause,clause,14,19,1452,394,1075,391,0.36372093023255814,16,2

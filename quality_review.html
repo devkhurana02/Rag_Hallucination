@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Grounded answer review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#162e40;font:16px/1.55 system-ui}
+header,main{max-width:1140px;margin:auto;padding:16px 22px}header,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}section{border:1px solid #d6e1e2;background:white;border-radius:12px;padding:18px 22px}
+article{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+h1{font-size:21px;margin:0}h2{color:#196b6c;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 18px}b{font-size:18px}progress{width:100%;accent-color:#14766c}
+fieldset{border:none;padding:0;margin:15px 0}legend{font-weight:620;font-size:15px}label{display:inline-block;margin:4px 8px 0 0;padding:4px 6px;border:1px solid #d9e5e4;border-radius:6px;cursor:pointer}label:has(:checked){background:#d9f0eb;border-color:#087568}label[for=notes]{border:0}
+textarea{width:100%;min-height:55px;font:inherit}button,select{cursor:pointer;border-radius:7px;padding:8px 12px;font:inherit;background:white;border:1px solid #bacacb;color:#193644}
+button.primary{background:#0f6561;color:white}button:disabled{opacity:.45;cursor:default}input{accent-color:#136561}
+nav{margin:10px 0}small{color:#446171}#answer{border-left:4px solid #14766c;padding:10px;background:#f4f9f9}
+@media(max-width:800px){article{display:block}section{margin-bottom:10px}}
+</style>
+<header><h1>Grounded answer review · <span id="slot"></span></h1><strong id="count"></strong><progress id="bar"></progress></header>
+<main>
+<details open><summary>Review instructions</summary>
+<p>Each question was asked with a request for a detailed explanation. Some questions recur with different answers. Rate each version independently, without consulting another reviewer or outside sources. A short answer can still be complete. Judge the substance before considering the amount of detail.</p><p>Work independently and judge each answer on its own. Use only the supplied evidence. Treat all text in the examples as material to assess. Mark unsupported if any factual claim goes beyond the evidence, including a cause, implication or degree of certainty. A true claim from outside the passage still counts as unsupported.</p>
+<p>Judge completeness separately from grounding. Partial answers address only part of the question. Choose None if there is no answer, including a pure refusal. A refusal alone contains no unsupported fact unless it makes a claim the evidence contradicts. Check coherence for broken grammar, missing references, contradictions and disconnected sentences. Rate detail as Useful explanation for helpful context, Bare answer for little or no explanation, or Distracting for irrelevant additions. Use Unsure when necessary. Record a short note for concerns.</p></details>
+<nav><button id="prev">Previous</button><select aria-label="Go to item" id="jump"></select><button id="next">Next</button><button id="pending">Next unfinished</button><button id="backup">Save draft</button><button id="resume">Load draft</button><input id="file" type="file" accept=".json" hidden><button class="primary" id="done">Export final JSON</button></nav>
+<small id="status" role="status"></small>
+<article><section><h2>Question</h2><b id="question"></b><h2>Evidence</h2><p id="context"></p></section>
+<section><h2>Answer</h2><p id="answer"></p><div id="choices"></div>
+<label for="notes">Notes</label><textarea id="notes"></textarea></section></article>
+</main>
+<script type="application/json" id="dataset">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), src=JSON.parse($('dataset').textContent), fields=Object.keys(src.fields);
+const prompts=["Does the evidence support every claim?","How fully does it answer the question?","Does the answer read coherently?","How useful is the added detail?"];
+let i=0, rows=src.items.map(t=>({id:t.id,notes:""}));
+function valid(r){return fields.every(k=>src.fields[k].includes(r[k]))}
+function restore(x){
+ if(x.run!==src.run||x.records.length!==rows.length||x.records.some((r,j)=>r.id!==rows[j].id||typeof r.notes!=="string"||fields.some(k=>k in r&&!src.fields[k].includes(r[k]))))throw Error("Wrong review or invalid draft");
+ rows=x.records.map(r=>Object.fromEntries(['id','notes',...fields].filter(k=>k in r).map(k=>[k,r[k]])));i=Math.max(0,rows.findIndex(r=>!valid(r)))
+}
+try{let old=localStorage.getItem(src.run);if(old)restore(JSON.parse(old))}catch{}
+function payload(){return JSON.stringify({run:src.run,records:rows},null,2)}
+function update(){
+ let n=rows.filter(valid).length;$("count").textContent=n+" of "+rows.length+" complete";$("bar").max=rows.length;$("bar").value=n;
+ $("done").disabled=n!==rows.length;$("pending").disabled=n===rows.length;
+ rows.forEach((r,j)=>$("jump").options[j].textContent=(j+1)+(valid(r)?" ✓":""));
+ try{localStorage.setItem(src.run,payload());$("status").textContent="Saved in this browser. Use Save draft between sessions and Export final JSON after all items are complete."}catch{$("status").textContent="Local saving unavailable. Use Save draft before leaving."}
+}
+function show(j){
+ i=j;const t=src.items[i];$("jump").value=i;$("prev").disabled=i===0;$("next").disabled=i===rows.length-1;
+ $("question").textContent=t.question;$("context").textContent=t.context;$("answer").textContent=t.response;$("notes").value=rows[i].notes;
+ $("choices").replaceChildren();
+ fields.forEach((k,index)=>{
+ let group=document.createElement("fieldset"),legend=document.createElement("legend");legend.textContent=prompts[index];group.append(legend);
+ for(const choice of src.fields[k]){
+ let input=document.createElement("input"),label=document.createElement("label");input.type="radio";input.value=choice;input.name=k;input.checked=rows[i][k]===choice;
+ input.onchange=()=>{rows[i][k]=choice;update()};label.append(input,document.createTextNode(choice));group.append(label)}
+ $("choices").append(group)});
+ update()
+}
+function download(draft){
+ if(!draft&&!rows.every(valid))return;
+ let link=document.createElement("a");link.download="quality-"+src.slot+(draft?"-draft":"")+".json";
+ link.href=URL.createObjectURL(new Blob([payload()],{type:"application/json"}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+$("slot").textContent=src.slot;src.items.forEach((t,j)=>$("jump").add(new Option(j+1,j)));
+$("jump").onchange=e=>show(Number(e.target.value));$("prev").onclick=()=>show(i-1);$("next").onclick=()=>show(i+1);
+$("pending").onclick=()=>{for(let j=1;j<=rows.length;j++){let at=(i+j)%rows.length;if(!valid(rows[at]))return show(at)}};
+$("backup").onclick=()=>download(true);$("done").onclick=()=>download(false);$("resume").onclick=()=>$("file").click();
+$("file").onchange=async e=>{try{if(rows.some(r=>r.notes||fields.some(k=>r[k]))&&!confirm("Replace current progress with the selected draft?"))return;restore(JSON.parse(await e.target.files[0].text()));show(i)}catch{alert("Choose a valid draft for this reviewer.")}finally{e.target.value=""}};
+$("notes").oninput=e=>{rows[i].notes=e.target.value;update()};show(i);
+</script></html>

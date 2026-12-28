@@ -1,0 +1,101 @@
+{
+  "all": {
+    "inputs": 200,
+    "base": 12,
+    "refusals": 0,
+    "capped": 0,
+    "attempted_extensions": 84,
+    "claims": 195,
+    "multi_claim": 69,
+    "decomposition_empty": 2,
+    "passed_extension_checks": 18,
+    "intact_pass_claim_check_failed": 45,
+    "status": {
+      "withheld": 55,
+      "fallback": 64,
+      "opening_only": 49,
+      "kept_extension": 17,
+      "opening_failed": 3,
+      "original": 12
+    },
+    "failure_counts": {
+      "claim_hhem": 34,
+      "claim_lettuce": 7,
+      "local_hhem": 57,
+      "weak_local_anchor": 21,
+      "sentence_hhem": 18,
+      "omitted_content": 1,
+      "compound_not_split": 1,
+      "unrelated_claim": 2,
+      "changed_polarity": 1,
+      "sentence_lettuce": 2,
+      "invalid_decomposition": 2
+    }
+  },
+  "qwen": {
+    "inputs": 100,
+    "base": 0,
+    "refusals": 0,
+    "capped": 0,
+    "attempted_extensions": 54,
+    "claims": 130,
+    "multi_claim": 46,
+    "decomposition_empty": 0,
+    "passed_extension_checks": 11,
+    "intact_pass_claim_check_failed": 27,
+    "status": {
+      "withheld": 25,
+      "fallback": 42,
+      "opening_only": 21,
+      "kept_extension": 11,
+      "opening_failed": 1
+    },
+    "failure_counts": {
+      "claim_hhem": 26,
+      "claim_lettuce": 6,
+      "local_hhem": 36,
+      "weak_local_anchor": 17,
+      "sentence_hhem": 15,
+      "omitted_content": 1,
+      "compound_not_split": 1,
+      "unrelated_claim": 1,
+      "changed_polarity": 1,
+      "sentence_lettuce": 1
+    }
+  },
+  "mistral": {
+    "inputs": 100,
+    "base": 12,
+    "refusals": 0,
+    "capped": 0,
+    "attempted_extensions": 30,
+    "claims": 65,
+    "multi_claim": 23,
+    "decomposition_empty": 2,
+    "passed_extension_checks": 7,
+    "intact_pass_claim_check_failed": 18,
+    "status": {
+      "withheld": 30,
+      "opening_only": 28,
+      "kept_extension": 6,
+      "fallback": 22,
+      "original": 12,
+      "opening_failed": 2
+    },
+    "failure_counts": {
+      "local_hhem": 21,
+      "claim_hhem": 8,
+      "weak_local_anchor": 4,
+      "invalid_decomposition": 2,
+      "sentence_hhem": 3,
+      "claim_lettuce": 1,
+      "sentence_lettuce": 1,
+      "unrelated_claim": 1
+    }
+  },
+  "unique_items": 427,
+  "distinct_hhem_inputs": 469,
+  "distinct_lettuce_inputs": 274,
+  "opening_echoes_removed": 11,
+  "example_echoes": 0
+}

@@ -2,6 +2,8 @@
 
 [Study design](EXPERIMENTS.md) · [Metric definitions](METHODOLOGY.md) · [Verification record](VERIFICATION.md)
 
+[Cross-study summary](../experiments/opening/human_final/study-summary.md) · [Final five-strategy comparison](../experiments/opening/human_final/README.md) · [Download the report](../experiments/opening/human_final/opening-evaluation.pdf)
+
 The question with the clearest answer is whether a lower average probability error implies a useful release policy for every group. On fresh questions the combined calibrator had the lowest Brier score, yet its 15% global rule released **zero of 100 detailed Qwen3 drafts**.
 
 All historical estimates come from the original experiments. The [verification record](VERIFICATION.md) distinguishes new runs, replayed calculations and archived results. The figures are new renders of these measurements. The browser timings are new observations.
@@ -119,6 +121,22 @@ Both generators failed on 57 of the same detailed questions. Qwen3 alone failed 
 
 Two Chrome sessions submitted 17 convenience queries. Ten reached scoring, six stopped at retrieval and one produced a refusal. For the ten scored queries the median was **8.27 seconds** (range 6.94–16.06). The timer ran from just before clicking to the first poll showing the current question, verification record and evidence. Polls were approximately 650 ms apart with capture overhead on the first query. These are end-to-end observations including loading, rendering and local contention. They cannot isolate model inference or predict production throughput. [Individual timings](../experiments/browser.json)
 
-## Regenerate all six figures
+## 7 · Detector comparison and revision
+
+The [independent HHEM implementation](../experiments/hhem/README.md) scored 2,078 existing responses. On the 399 substantive confirmation answers, the AUROC difference for HHEM minus LettuceDetect was −0.0715 (paired 95% interval −0.1123 to −0.0328). Both detectors missed 92 of the 186 unsupported answers at their native thresholds. This retrospective analysis reused the original labels and both detectors have a documented connection to RAGTruth training data.
+
+Human review of [selective deletion](../experiments/revision/human_final/README.md) showed that editing repaired some drafts. On fresh cohorts, [quality-aware revision](../experiments/quality/human_final/README.md) retained more useful explanations than first-sentence extraction, while [checking extra sentences](../experiments/claim_verify/human_final/README.md) improved the number of passing answers relative to quality-aware revision. Each study used a different release quota. The latter analysis used the [corrected splitter](../experiments/claim_verify/correction.md).
+
+## 8 · Opening verification and adaptive abstention
+
+The final study required support, completeness and coherence for a pass. The primary comparison used all 200 inputs, counting abstentions as zero. At a matched quota of 37 returns, adaptive verification gave 31 passes and the previous verifier gave 30. The difference was +0.5 percentage points with a paired 95% interval from −6.0 to +7.0. There was no clear primary improvement. Passing explanations fell from eight to zero.
+
+![Paired pass-rate differences by comparator](../experiments/opening/human_final/paired-effects.png)
+
+At their original coverage levels, the previous verifier returned 152 answers including 108 passes. Adaptive verification returned 37 including 31 passes. Of 29 fewer unsupported returns, 28 came from abstention and one from shortening an answer. All four responses withheld by adaptive verification relative to a fixed 72% cutoff were supported. The sample is too small to establish a safe threshold.
+
+[Detailed outcomes](../experiments/opening/human_final/outcomes.csv) · [Paired intervals](../experiments/opening/human_final/paired.csv) · [Opening diagnostics](../experiments/opening/human_final/opening_diagnostics.csv) · [Review agreement](../experiments/opening/human_final/agreement_intervals.csv)
+
+## Regenerate the six original figures
 
 From the root with the [figure environment](REPRODUCIBILITY.md) run `python experiments/figures.py`. The first five figures read [summary.json](../experiments/summary.json), the last reads [browser.json](../experiments/browser.json). The [archive reducer](../experiments/summarize_archive.py) checks native AUROC and all four confirmation Brier scores against row-level predictions before exporting plot inputs. Figures can be rebuilt without labels. Re-estimating the human-reviewed studies requires the original private records or new review.
