@@ -15,7 +15,7 @@ The [study summary](../experiments/opening/human_final/study-summary.md) links t
 Use Git, [uv](https://docs.astral.sh/uv/), Python 3.11 and a terminal. Private clones require GitHub access. The full application was tested on Apple Silicon macOS. It needs Metal for MLX and PyTorch MPS. Allow several GB for dependencies and models. No minimum RAM or disk benchmark was established. Node.js is required for annotation packet checks. The local UI has no hosted endpoint or mandatory API credentials.
 
 ```sh
-git clone https://github.com/devkhurana02/Rag_Hall.git
+git clone https://github.com/devkhurana02/Rag_Hallucination.git Rag_Hall
 cd Rag_Hall
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements-live.txt

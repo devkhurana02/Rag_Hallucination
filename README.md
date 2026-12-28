@@ -1,4 +1,4 @@
-# Rag_Hall
+# RAG hallucination detection and selective answering
 
 **Reliable Hallucination Detection in RAG Systems Under Generator Shift Using Confidence Calibration and Selective Abstention**
 
@@ -119,7 +119,7 @@ flowchart TD
 For the full local app use Apple Silicon macOS, Python 3.11, Git and uv. Run from the repository root after cloning. Initial downloads need network access. There are no required API keys.
 
 ```sh
-git clone https://github.com/devkhurana02/Rag_Hall.git
+git clone https://github.com/devkhurana02/Rag_Hallucination.git Rag_Hall
 cd Rag_Hall
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r requirements-live.txt
