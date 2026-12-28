@@ -8,7 +8,7 @@ A local RAG application shows **what evidence was retrieved, which words may lac
 
 **Better probability estimates can still leave users without an answer.** On 399 independently reviewed responses, adding length, generator and interaction terms lowered Brier error from **0.1275 to 0.1125**. At a 15% global error target, the policy released **0 of 100 detailed Qwen3 answers**. In a separate five-strategy study, stricter verification produced 31 passing answers, but all 31 were bare answers.
 
-[Run locally](docs/REPRODUCIBILITY.md) · [Watch the demo](docs/screenshots/walkthrough.gif) · [Research summary](experiments/opening/human_final/study-summary.md) · [Final evaluation PDF](experiments/opening/human_final/opening-evaluation.pdf) · [Verification](docs/VERIFICATION.md)
+[Run locally](docs/REPRODUCIBILITY.md) · [Live RAG demo](docs/screenshots/walkthrough.gif) · [Human review demo](docs/screenshots/review-walkthrough.gif) · [Research summary](experiments/opening/human_final/study-summary.md) · [Final evaluation PDF](experiments/opening/human_final/opening-evaluation.pdf) · [Verification](docs/VERIFICATION.md)
 
 ## Final human evaluation
 
@@ -31,6 +31,17 @@ We supplied identical evidence for 100 fresh SQuAD questions to Qwen3 and Mistra
 **Abstention explained most of the drop in unsupported answers.** Under their own rules, the earlier verifier returned 152 answers and the adaptive method returned 37. Of 29 fewer unsupported returns, 28 came from withholding an answer and one from shortening it. The stricter method also lost 77 passes. We kept the live application’s original policy.
 
 [Full analysis](experiments/opening/human_final/README.md) · [Matched outcomes](experiments/opening/human_final/matched.csv) · [Paired intervals](experiments/opening/human_final/paired.csv) · [Protocol](experiments/opening/protocol.md)
+
+<details>
+<summary>Watch two reviewers disagree about a claim and see how adjudication works</summary>
+
+The offline forms use a fictional museum notice in this demo. The passage confirms late hours in June. The answer extends them to the whole year. The last frame shows the actual study results.
+
+![Two simulated reviewers disagree on grounding. An adjudicator checks the dates, marks the claim unsupported and preserves the other three ratings.](docs/screenshots/review-walkthrough.gif)
+
+[Review form](docs/screenshots/14_review_example.png) · [Adjudication form](docs/screenshots/15_adjudication_example.png) · [Both walkthroughs and stills](docs/DEMO.md)
+
+</details>
 
 ## Research studies
 

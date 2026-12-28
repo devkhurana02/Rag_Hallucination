@@ -1,14 +1,33 @@
-# Evidence desk · live walkthrough
+# RAG walkthroughs
 
-[Overview](../README.md) · [Run locally](REPRODUCIBILITY.md) · [Decision rules](METHODOLOGY.md)
+[Human review](#human-review-and-adjudication) · [Live Evidence desk](#live-evidence-desk) · [Run locally](REPRODUCIBILITY.md) · [Decision rules](METHODOLOGY.md) · [Overview](../README.md)
+
+## Human review and adjudication
+
+**Can an answer fully address the question and still contain a hallucination?** A museum notice promises late hours on Fridays in June. The answer correctly explains why the museum changed its hours, then extends the promise to every Friday of the year.
+
+This 28.4-second walkthrough uses the study's offline forms in Chrome. The museum, ratings and notes are fictional. Only the closing chart and study counts come from the [final human evaluation](../experiments/opening/human_final/README.md).
+
+![A fictional museum example moves through two independent ratings, a grounding disagreement and a final decision. The closing chart compares five strategies at equal coverage.](screenshots/review-walkthrough.gif)
+
+### Follow the example at your own pace
+
+| [1. Independent review](screenshots/14_review_example.png) | [2. Adjudication](screenshots/15_adjudication_example.png) | [3. Study results](screenshots/16_matched_results.png) |
+|---|---|---|
+| [![Review form with four separate ratings](screenshots/14_review_example.png)](screenshots/14_review_example.png) | [![Adjudicator comparing notes and resolving grounding](screenshots/15_adjudication_example.png)](screenshots/15_adjudication_example.png) | [![Matched comparison of five strategies and the uncertainty interval](screenshots/16_matched_results.png)](screenshots/16_matched_results.png) |
+| Each reviewer rates grounding, completeness, coherence and useful detail without seeing the generator or strategy. | The adjudicator marks the year-round claim unsupported. The three agreed ratings stay locked. | Each strategy returned 37 answers. Adaptive verification produced 31 passes, none with a useful explanation. |
+
+In the actual study, two reviewers rated 453 distinct answers. They disagreed on 135 ratings across 128 answers. The [paired estimates](../experiments/opening/human_final/paired.csv) show why the one extra pass over extra-sentence verification is inconclusive. These offline decisions do not change the live app's thresholds.
+
+## Live Evidence desk
 
 Choose a calibration budget, type a question, then select **Ask and verify**. Expand each passage to check the draft. Switching policies reuses the same inference record. The browser shows flagged and deferred drafts for inspection, so a user can still read an unsafe answer.
 
 ![Local submission, generation, verification and review](screenshots/walkthrough.gif)
 
-The 24.6-second loop uses successive Chrome captures from the wave query, with pauses on the initial and final views. All stills were captured at 1920 × 1260 from Streamlit at the default exploratory 15% budget. The following examples are model decisions without independent gold verdicts. Evidence descriptions paraphrase the first retrieved passage. The expandable records list all three passage IDs and cosine scores.
+The 24.6-second loop uses successive Chrome captures from the wave query, with pauses on the initial and final views. The live app stills were captured at 1920 × 1260 from Streamlit at the default exploratory 15% budget. The following examples are model decisions without independent gold verdicts. Evidence descriptions paraphrase the first retrieved passage. The expandable records list all three passage IDs and cosine scores.
 
-## Supported · connecting devices
+### Supported · connecting devices
 
 **Question** — how do wireless bluetooth adapter work
 
@@ -18,7 +37,7 @@ Passage 14413.2 describes pairing two adapters to share a file or connect an ear
 
 ![Bluetooth response with retrieved pairing evidence](screenshots/08_supported_answer.png)
 
-## Flagged · claims about solar energy
+### Flagged · claims about solar energy
 
 **Question** — What are the benefits and disadvantages of solar energy?
 
@@ -29,7 +48,7 @@ Passage 15263.1 discusses renewable energy, heat and electricity. The other hits
 
 ![Orange token span, offsets, estimated risk and evidence](screenshots/07_highlighted_spans.png)
 
-## Abstain · a close decision
+### Abstain · a close decision
 
 **Question** — What is solar power used for?
 
@@ -39,7 +58,7 @@ Passage 15263.1 describes conversion and thermal applications. The other hits we
 
 ![Solar applications draft awaiting review](screenshots/10_abstain_decision.png)
 
-## Flagged without a highlighted span
+### Flagged without a highlighted span
 
 **Question** — How do ocean waves work?
 
@@ -49,7 +68,7 @@ Passage 15232.3 discusses waves through the water column, with 15232.2 and 15232
 
 ![Wave query with answer-level flag only](screenshots/09_flagged_answer.png)
 
-## Gallery
+### Gallery
 
 | View | What to look for |
 |---|---|
