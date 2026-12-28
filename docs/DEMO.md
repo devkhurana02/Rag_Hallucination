@@ -1,31 +1,25 @@
-# RAG walkthroughs
+# Project walkthrough
 
-[Human review](#human-review-and-adjudication) · [Live Evidence desk](#live-evidence-desk) · [Run locally](REPRODUCIBILITY.md) · [Decision rules](METHODOLOGY.md) · [Overview](../README.md)
+[Live Evidence desk](#live-evidence-desk) · [Human review](#human-review-and-adjudication) · [Run locally](REPRODUCIBILITY.md) · [Decision rules](METHODOLOGY.md) · [Overview](../README.md)
 
-## Human review and adjudication
+Follow one question through the live app, compare three decisions, then see how the research team evaluates answers offline. The [one-minute GIF](screenshots/walkthrough.gif) loops automatically. Use the stills below to inspect each step.
 
-**Can an answer fully address the question and still contain a hallucination?** A museum notice promises late hours on Fridays in June. The answer correctly explains why the museum changed its hours, then extends the promise to every Friday of the year.
+![Live retrieval, generation and verification followed by a fictional review exercise and the five-strategy study results](screenshots/walkthrough.gif)
 
-This 28.4-second walkthrough uses the study's offline forms in Chrome. The museum, ratings and notes are fictional. Only the closing chart and study counts come from the [final human evaluation](../experiments/opening/human_final/README.md).
-
-![A fictional museum example moves through two independent ratings, a grounding disagreement and a final decision. The closing chart compares five strategies at equal coverage.](screenshots/review-walkthrough.gif)
-
-### Follow the example at your own pace
-
-| [1. Independent review](screenshots/14_review_example.png) | [2. Adjudication](screenshots/15_adjudication_example.png) | [3. Study results](screenshots/16_matched_results.png) |
+| Start | Stage | What to look for |
 |---|---|---|
-| [![Review form with four separate ratings](screenshots/14_review_example.png)](screenshots/14_review_example.png) | [![Adjudicator comparing notes and resolving grounding](screenshots/15_adjudication_example.png)](screenshots/15_adjudication_example.png) | [![Matched comparison of five strategies and the uncertainty interval](screenshots/16_matched_results.png)](screenshots/16_matched_results.png) |
-| Each reviewer rates grounding, completeness, coherence and useful detail without seeing the generator or strategy. | The adjudicator marks the year-round claim unsupported. The three agreed ratings stay locked. | Each strategy returned 37 answers. Adaptive verification produced 31 passes, none with a useful explanation. |
-
-In the actual study, two reviewers rated 453 distinct answers. They disagreed on 135 ratings across 128 answers. The [paired estimates](../experiments/opening/human_final/paired.csv) show why the one extra pass over extra-sentence verification is inconclusive. These offline decisions do not change the live app's thresholds.
+| 0:00 | [Question and retrieval](screenshots/01_homepage.png) | The app searches RAGTruth for three passages about ocean waves. |
+| 0:06 | [Generation and verification](screenshots/09_flagged_answer.png) | Qwen3 drafts the answer. LettuceDetect checks it against the passages. |
+| 0:12 | [Decisions](#live-evidence-desk) | Compare flags with and without [highlighted text](screenshots/07_highlighted_spans.png), a [supported answer](screenshots/08_supported_answer.png) and an [abstention](screenshots/10_abstain_decision.png). |
+| 0:28 | [Independent review](screenshots/14_review_example.png) | A fictional example shows how a complete answer can overstate the evidence. |
+| 0:43 | [Adjudication](screenshots/15_adjudication_example.png) | The adjudicator resolves the grounding dispute and keeps three agreed ratings. |
+| 0:53 | [Study results](screenshots/16_matched_results.png) | Compare the five strategies at 37 returns each, including how often a passing answer includes useful detail. |
 
 ## Live Evidence desk
 
 Choose a calibration budget, type a question, then select **Ask and verify**. Expand each passage to check the draft. Switching policies reuses the same inference record. The browser shows flagged and deferred drafts for inspection, so a user can still read an unsafe answer.
 
-![Local submission, generation, verification and review](screenshots/walkthrough.gif)
-
-The 24.6-second loop uses successive Chrome captures from the wave query, with pauses on the initial and final views. The live app stills were captured at 1920 × 1260 from Streamlit at the default exploratory 15% budget. The following examples are model decisions without independent gold verdicts. Evidence descriptions paraphrase the first retrieved passage. The expandable records list all three passage IDs and cosine scores.
+The opening sequence uses Chrome captures from the wave query with shorter loading pauses for playback. The solar and Bluetooth examples use separate Streamlit runs at the same exploratory 15% budget. These are model decisions without independent human verdicts. The expandable records list all three passage IDs and cosine scores.
 
 ### Supported · connecting devices
 
@@ -81,3 +75,18 @@ Passage 15232.3 discusses waves through the water column, with 15232.2 and 15232
 | [End to end](screenshots/13_end_to_end_demo.png) | Solar power query, decision and retrieved source |
 
 The application uses a prepared corpus. There is no upload screen (02) or in-app evaluation dashboard (12). See the [offline figures](RESULTS.md). Screenshots include brief [RAGTruth](https://github.com/ParticleMedia/RAGTruth) excerpts under the [upstream notice](RAGTruth-NOTICE.txt).
+
+## Human review and adjudication
+
+**Can an answer fully address the question and still contain a hallucination?** A museum notice promises late hours on Fridays in June. The answer correctly explains why the museum changed its hours, then extends the promise to every Friday of the year.
+
+The museum, ratings and notes are fictional. The walkthrough uses the study's offline forms in Chrome. The closing chart and study counts come from the [final human evaluation](../experiments/opening/human_final/README.md).
+
+### Follow the example at your own pace
+
+| [1. Independent review](screenshots/14_review_example.png) | [2. Adjudication](screenshots/15_adjudication_example.png) | [3. Study results](screenshots/16_matched_results.png) |
+|---|---|---|
+| [![Review form with four separate ratings](screenshots/14_review_example.png)](screenshots/14_review_example.png) | [![Adjudicator comparing notes and resolving grounding](screenshots/15_adjudication_example.png)](screenshots/15_adjudication_example.png) | [![Matched comparison of five strategies and the uncertainty interval](screenshots/16_matched_results.png)](screenshots/16_matched_results.png) |
+| Each reviewer rates grounding, completeness, coherence and useful detail without seeing the generator or strategy. | The adjudicator marks the year-round claim unsupported. The three agreed ratings stay locked. | Each strategy returned 37 answers. Adaptive verification produced 31 passes, none with a useful explanation. |
+
+In the actual study, two reviewers rated 453 distinct answers. They disagreed on 135 ratings across 128 answers. The [paired estimates](../experiments/opening/human_final/paired.csv) show why the one extra pass over extra-sentence verification is inconclusive. These offline decisions do not change the live app's thresholds.
